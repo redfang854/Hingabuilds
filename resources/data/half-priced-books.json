@@ -67,12 +67,13 @@
    "problem": "At the till, M-Pesa payments were confirmed by looking at the customer's phone. The goal was to send the payment request straight to the customer's phone from the POS and have the money go to the branch where the cashier is logged in, without changing how the live website behaves.",
    "cause": "Daraja sends payment results to a single registered callback URL, and the website already owned it.",
    "work": [
-    "Design decision: POS requests use the website's existing callback instead of a separate public POS endpoint. The website recognises a request that came from the POS and forwards the result to the POS.",
-    "Delivered in two steps. Step one, in its own pull request: the \"customer has paid\" pop-up at the till, using the shared paybill.",
-    "Step two: route each payment to the paybill/till of the branch the cashier is logged into. This is waiting on each branch's Safaricom consumer key and secret.",
-    "The cashier enters the M-Pesa transaction code on the payment, which is saved with it. This was the fastest reliable option. Filling it in automatically from the callback is a possible later step."
+    "Design decision: POS requests use the website's existing callback instead of a separate public POS endpoint. The website recognises a request that came from the POS, records the result for the POS to read, and leaves its own orders untouched. Tests cover paid, failed and replayed callbacks, and that website orders are unaffected.",
+    "Built the till pop-up that waits for the customer to pay and blocks Submit until the payment is confirmed. The first version, with per-branch routing, was reverted while review comments were answered, then re-landed in a simpler form.",
+    "Hardened the push: the Safaricom host is restricted to the two official hosts, and the M-Pesa code the cashier types is verified on the server before it is saved.",
+    "Currently switched off in the POS so Submit completes the sale as before, until the feature is finished.",
+    "Next step: route each payment to the Till number of the branch the cashier is logged into. This is waiting on each branch's Safaricom credentials, which will go straight into the live environment file. The live shared-number code stays unchanged until then."
    ],
-   "impact": "M-Pesa payments at the till without touching the storefront's payment behaviour, and every M-Pesa sale traceable to its transaction.",
+   "impact": "M-Pesa payments at the till without touching the storefront's payment behaviour, and every M-Pesa sale traceable to its transaction code.",
    "diff": [
     [
      "+",
@@ -80,11 +81,15 @@
     ],
     [
      "+",
-     "M-Pesa code saved on every POS M-Pesa payment"
+     "typed M-Pesa code verified server-side before saving"
+    ],
+    [
+     "+",
+     "Safaricom host allow-listed"
     ],
     [
      "~",
-     "per-branch paybill routing: waiting on branch credentials"
+     "per-branch Till routing: waiting on branch credentials"
     ]
    ]
   },
@@ -170,6 +175,48 @@
     [
      "+",
      "M-Pesa payment method + saved transaction code"
+    ]
+   ]
+  },
+  {
+   "slug": "voucher-redemptions-not-sales",
+   "group": "Payments",
+   "title": "E-voucher redemptions are not sales",
+   "system": "POS + Storefront",
+   "status": "shipped",
+   "summary": "Stopped the same voucher money being counted twice: once when the voucher was sold and again when it was spent. Redemptions now have their own record.",
+   "tools": [
+    "CodeIgniter 3",
+    "Laravel 10",
+    "MySQL",
+    "PHPUnit"
+   ],
+   "problem": "Books taken with an e-voucher were saved as a normal sale at full value, so the voucher money showed up as revenue twice. Website orders were missing from the Daily Sales report, and that report multiplied each sale by its number of books.",
+   "cause": "The sale was saved at full value with the voucher as one of its payments, and the reports counted every payment as money in.",
+   "work": [
+    "Agreed the rule with the senior developer: only buying a voucher counts as a sale, and taking books with one is a redemption.",
+    "Each voucher line is now checked on the server before the sale is saved: number, active, valid dates, balance, and one voucher on two lines is checked as a total. A bad voucher sends the cashier back with an error.",
+    "After review I changed the approach: the sale keeps its full value and the voucher is recorded as its own payment type that the money reports leave out, instead of scaling the sale down.",
+    "Every redemption is written to a new redemptions table, for POS and website orders, and shown in the customer report. A failed insert is logged and never blocks the sale.",
+    "Website orders part-paid with a voucher carry only the M-Pesa part. Loyalty points are not earned on the voucher part."
+   ],
+   "impact": "Revenue reports no longer double-count prepaid vouchers, redemptions stay traceable, and website sales appear in Daily Sales.",
+   "diff": [
+    [
+     "-",
+     "voucher money counted as revenue twice"
+    ],
+    [
+     "+",
+     "redemptions recorded separately, POS and website"
+    ],
+    [
+     "+",
+     "vouchers verified server-side before the sale saves"
+    ],
+    [
+     "+",
+     "website sales in Daily Sales"
     ]
    ]
   },
@@ -268,6 +315,52 @@
     [
      "+",
      "fixed and confirmed working"
+    ]
+   ]
+  },
+  {
+   "slug": "query-statistics-pass",
+   "group": "Performance",
+   "title": "Slow queries found from the database statistics",
+   "system": "POS + Storefront",
+   "status": "shipped",
+   "summary": "Used DigitalOcean's query statistics to find the heaviest queries and rewrote them without touching the database or its indexes. Measured on a copy of production data.",
+   "tools": [
+    "MySQL",
+    "CodeIgniter 3",
+    "DigitalOcean query statistics",
+    "PHPUnit"
+   ],
+   "problem": "The book list the storefront requests from the POS averaged 4,355 ms per call, with a worst case of 50 seconds, across about 894,000 calls. The POS home dashboard's stock-value query averaged 5,460 ms.",
+   "cause": "The book-list query joined a table it never selected from, and its ratings, stock and sales sub-queries summed every product instead of only the books being asked for.",
+   "work": [
+    "Removed the unused join and limited the sub-queries to the requested book ids or categories (#5).",
+    "Reworked the dashboard stock-value query (#98).",
+    "Turned a value that was pasted into the SQL of the ISBN check into a bound parameter (#63), which also closes an injection hole.",
+    "Compared rows by checksum before and after to prove the results are identical, and added tests.",
+    "Timed on a copy of the 2 Nov database dump, best of three, on my development laptop. Production numbers will differ."
+   ],
+   "impact": "Book list count query 1,400 ms to 233 ms (about 6x). A single book by id about 900 ms to 8 ms. Dashboard stock value 2,073 ms to 797 ms (about 2.6x). Calls with no filter are unchanged.",
+   "diff": [
+    [
+     "-",
+     "unused join and unbounded sub-queries"
+    ],
+    [
+     "+",
+     "book list count 1,400 to 233 ms"
+    ],
+    [
+     "+",
+     "single book 900 to 8 ms"
+    ],
+    [
+     "+",
+     "dashboard 2,073 to 797 ms"
+    ],
+    [
+     "+",
+     "results identical, checked by checksum"
     ]
    ]
   },
@@ -451,7 +544,7 @@
    "title": "ISBN checker fixes + Google Books fallback",
    "system": "POS",
    "status": "in progress",
-   "summary": "Fixed the POS ISBN checker, and I'm adding Google Books as a fallback when ISBNdb has no record.",
+   "summary": "Fixed the POS ISBN checker and closed its security holes. Google Books as a fallback when ISBNdb has no record is built and not yet merged.",
    "tools": [
     "CodeIgniter 3",
     "ISBNdb API",
@@ -460,7 +553,8 @@
    "problem": "Staff use the ISBN checker to pull book details when adding stock. Some lookups failed, and ISBNdb doesn't have every title.",
    "work": [
     "Fixed issues in the existing ISBN checker.",
-    "In progress: Google Books API as a fallback, called only when ISBNdb doesn't return the book, with the checker's interface left unchanged. Currently being tested locally."
+    "Security (#250, #251): the tool is reachable without a login, so I moved its database and store credentials into the environment file, switched the save to a prepared statement with field validation, and restricted cover-image downloads to an allow-list of hosts over https with size and file-type checks. Covered by tests that run the real script.",
+    "Google Books fallback: built on its own branch. It asks ISBNdb first and uses Google only when ISBNdb returns nothing, with the checker interface unchanged. Not merged yet: in my testing on 29 Oct Google mostly returned errors, so it needs a retest from the live domain."
    ],
    "impact": "Fewer manual entries when a title is missing from ISBNdb, with no extra paid service and no change for staff.",
    "diff": [
@@ -469,8 +563,12 @@
      "checker fixes shipped"
     ],
     [
+     "+",
+     "secrets out of the code, injection and file-fetch holes closed"
+    ],
+    [
      "~",
-     "Google Books fallback: in local testing"
+     "Google Books fallback: built, not merged, needs live retest"
     ]
    ]
   },
@@ -494,6 +592,84 @@
     [
      "+",
      "search fixes"
+    ]
+   ]
+  },
+  {
+   "slug": "website-stock-deduction",
+   "group": "Data integrity & bug fixes",
+   "title": "Website orders now take books off stock when paid",
+   "system": "Storefront + POS",
+   "status": "shipped",
+   "summary": "A paid website order did not reduce stock, so a sold book stayed on sale until the sale was dispatched or someone changed stock by hand.",
+   "tools": [
+    "PHP",
+    "MySQL",
+    "Database transactions",
+    "PHPUnit"
+   ],
+   "problem": "Website payments created a completed sale, but nothing reduced the warehouse stock quantity. The site shows stock as the total across warehouses, so a paid book stayed available.",
+   "cause": "The sale-creation path never called any stock deduction.",
+   "work": [
+    "Deduct each line from the warehouse that holds it when the sale is completed, preferring the website warehouse and otherwise the one with the most copies.",
+    "Reduce purchase batches only where batches exist, in the costing order the business uses, and write the matching cost records.",
+    "Made it safe to repeat: a sale that already has cost records is not deducted twice.",
+    "Runs in its own transaction and never blocks the sale: on any error it rolls back and logs."
+   ],
+   "impact": "Availability on the site follows real payments instead of dispatch, so fewer sold books stay listed.",
+   "diff": [
+    [
+     "-",
+     "paid book stays on sale until dispatch"
+    ],
+    [
+     "+",
+     "stock deducted when the order is paid"
+    ],
+    [
+     "+",
+     "idempotent, transactional, never blocks the sale"
+    ]
+   ]
+  },
+  {
+   "slug": "sales-report-accuracy",
+   "group": "Data integrity & bug fixes",
+   "title": "Sales and category reports that add up",
+   "system": "POS",
+   "status": "shipped",
+   "summary": "Corrected several reports that counted the wrong things, and added the filters staff asked for.",
+   "tools": [
+    "CodeIgniter 3",
+    "MySQL",
+    "DataTables",
+    "PHPUnit"
+   ],
+   "problem": "Daily Sales multiplied each sale by its number of books and left out website orders. The Categories report counted unpaid sales as sold. A date filter on customer reports failed with the date picker format.",
+   "work": [
+    "Daily and Monthly Sales now include website sales, and a Year/Month filter was added to the Sales Report (#290).",
+    "Categories report counts only paid sales as sold and has corrected column formats (#287). Purchases there are matched by line date within the chosen range (#291).",
+    "Books list gets a category filter (#291).",
+    "Customer Since filter: convert the picker date from dd/mm/yyyy to yyyy-mm-dd before querying, with tests (30 Nov).",
+    "Sale details and the Dispatch pop-up now show each book's warehouse."
+   ],
+   "impact": "Figures staff and management read from these reports now match what was actually sold.",
+   "diff": [
+    [
+     "-",
+     "sales multiplied by book count"
+    ],
+    [
+     "-",
+     "unpaid sales counted as sold"
+    ],
+    [
+     "+",
+     "website sales included"
+    ],
+    [
+     "+",
+     "Year/Month and category filters"
     ]
    ]
   },
@@ -621,12 +797,52 @@
    ]
   },
   {
+   "slug": "group-permissions",
+   "group": "Features",
+   "title": "Group permissions that do what the boxes say",
+   "system": "POS",
+   "status": "shipped",
+   "summary": "Made the permission screen truthful: Admin permissions are editable, and ticking a box now actually grants access.",
+   "tools": [
+    "CodeIgniter 3",
+    "MySQL",
+    "PHPUnit"
+   ],
+   "problem": "Admin access was hardcoded and could not be edited. Ticked boxes in Group Permissions often did nothing, so a supervisor could not dispatch a sale.",
+   "cause": "Several pages checked for Owner or Admin directly instead of the group permission row, and one pop-up required a date field that only Owner and Admin could see.",
+   "work": [
+    "Admin now loads its permission row like other groups. An Admin with no saved row keeps today access, so deploying cannot lock anyone out, and the page opens with every box ticked for the Owner to review before saving (#283).",
+    "Owner and Admin are shown in User Roles and protected from changes (#281).",
+    "Ticked boxes now control the Actions menus, dispatch, graphs and report access. Supervisors can dispatch with the date shown read-only (#288).",
+    "Decision with the senior developer: the Admin group keeps the deletes it has today."
+   ],
+   "impact": "The Owner can see and control who can do what, without a developer, and the screen matches real behaviour.",
+   "diff": [
+    [
+     "-",
+     "hardcoded Admin bypass"
+    ],
+    [
+     "+",
+     "Admin editable, safe first-save defaults"
+    ],
+    [
+     "+",
+     "ticked boxes grant access"
+    ],
+    [
+     "+",
+     "tests for each permission path"
+    ]
+   ]
+  },
+  {
    "slug": "ci-and-testing",
    "group": "Engineering & reliability",
    "title": "From no tests to CI on both codebases",
    "system": "Storefront + POS",
    "status": "shipped",
-   "summary": "PHPUnit in both codebases and four GitHub Actions workflows running 153 tests against a fresh MySQL 8.0 on every push.",
+   "summary": "PHPUnit in both codebases and one full-suite GitHub Actions workflow per repo, running 1,800+ tests against a fresh MySQL 8.0, plus a PHP 7.2 syntax check that matches production.",
    "tools": [
     "PHPUnit",
     "GitHub Actions",
@@ -637,39 +853,45 @@
    "problem": "Neither codebase had automated tests, so every change relied on manual checking against live systems.",
    "work": [
     "Set up PHPUnit in both codebases, including the CodeIgniter 3 POS, which has no built-in test tooling.",
-    "Added GitHub Actions workflows that start a fresh MySQL 8.0 database on every push.",
+    "Added GitHub Actions workflows that start a fresh MySQL 8.0 database on every run.",
     "Kept fast unit tests (pure logic, no database) separate from feature tests (real HTTP requests against a throwaway database).",
+    "Folded 20 separate targeted workflows into one full-suite workflow (#296): 20 jobs per commit was overloading the shared CI runners, and the full suite already ran every test file.",
+    "Added a PHP 7.2 syntax job (#299) that parses the whole application on production's PHP version. PHPUnit 10 cannot run on 7.2, so nothing in CI could catch code that only fails there. The first run found a real syntax error in a bundled library file, which I fixed.",
     "Tests never touch live data, and they don't conflict with existing test files."
    ],
-   "impact": "Four workflows, 153 tests (82 for e-vouchers, 71 for transfers and performance), and every merge checked automatically.",
+   "impact": "One workflow per repository, 1,800+ test methods across both codebases (counted from the test files), a production-version syntax gate, and every pull request to the working and main branches checked automatically.",
    "diff": [
     [
      "+",
-     "4 workflows, fresh MySQL 8.0 per run"
+     "1,800+ test methods across POS and storefront"
     ],
     [
      "+",
-     "82 e-voucher tests"
+     "one full-suite workflow per repo, fresh MySQL 8.0 per run"
     ],
     [
      "+",
-     "71 transfers & performance tests"
+     "PHP 7.2 syntax check on every pull request"
+    ],
+    [
+     "-",
+     "20 per-area workflows overloading shared runners"
     ]
    ]
   },
   {
-   "slug": "php-5-6-and-8-compatibility",
+   "slug": "php-7-2-and-8-compatibility",
    "group": "Engineering & reliability",
-   "title": "One codebase on PHP 5.6 and 8.3",
+   "title": "One codebase on PHP 7.2 and 8.3",
    "system": "POS",
    "status": "shipped",
-   "summary": "Made the POS run on both production's PHP 5.6 and PHP 8.3 locally, without changing production.",
+   "summary": "Made the POS run on both production's PHP 7.2 and PHP 8.3 locally, without changing production.",
    "tools": [
-    "PHP 5.6",
+    "PHP 7.2",
     "PHP 8.3",
     "CodeIgniter 3"
    ],
-   "problem": "The POS runs on PHP 5.6 in production, but development happens on PHP 8.3, where parts of it failed with fatal errors.",
+   "problem": "The POS runs on PHP 7.2 in production, but development happens on PHP 8.3, where parts of it failed with fatal errors.",
    "cause": "Curly-brace string offsets (<code>$str{0}</code>) were removed in PHP 8, and the <code>mcrypt</code> extension was removed in PHP 7.2.",
    "work": [
     "Rewrote the offsets with the bracket syntax that works on both versions.",
@@ -684,7 +906,7 @@
     ],
     [
      "+",
-     "runs on 5.6 and 8.x"
+     "runs on 7.2 and 8.x"
     ]
    ]
   },
@@ -694,30 +916,42 @@
    "title": "Fixes from a senior code review",
    "system": "Storefront + POS",
    "status": "in progress",
-   "summary": "Working through the senior developer's review of both systems: payment recording, test-database safety, and a loyalty-points overwrite.",
+   "summary": "Fixes from the senior developer's code review of both systems: security hardening, secrets moved out of the code, permissions and payment recording.",
    "tools": [
     "Laravel 10",
     "CodeIgniter 3",
     "PHPUnit"
    ],
-   "problem": "A senior code review of the POS and storefront raised issues in payment recording and deductions, test-database safety, and a loyalty-points overwrite.",
+   "problem": "A senior code review of the POS and storefront raised issues in security, payment recording, permissions, test-database safety and a loyalty-points overwrite.",
    "work": [
-    "Planning and fixing each issue, with a plan prepared for management.",
-    "Payment-related decision already made: e-vouchers and gift cards used as payment are not counted as revenue."
+    "Twelve security fixes from the review in one pull request (#284), each with its own tests. I describe them by category only here, on purpose.",
+    "Moved hardcoded secrets out of the code into the environment file (#285). A separate public-facing ISBN tool still held credentials and had injection and server-side request weaknesses, so I fixed those too (#250, #251).",
+    "Put a shared-secret gate on all 16 website-to-POS API endpoints (#275). It is log-only by default, so nothing breaks while callers are updated, and can be switched to enforcing once they send the key.",
+    "Permissions: Owner and Admin shown and protected in User Roles (#281), Admin permissions made editable without locking anyone out on deploy (#283), and ticked permission boxes now really grant access, so supervisors can dispatch (#288).",
+    "Payments: e-voucher redemptions are no longer counted as sales (separate write-up), and loyalty points are earned only once a sale is fully paid (#286).",
+    "Remaining review items are still in progress."
    ],
-   "impact": "In progress.",
+   "impact": "Most of the review is fixed and merged, each change with tests. The rest is in progress.",
    "diff": [
     [
-     "~",
-     "payment recording & deductions"
+     "+",
+     "12 security fixes with tests"
+    ],
+    [
+     "+",
+     "secrets moved into the environment file"
+    ],
+    [
+     "+",
+     "shared-secret gate on 16 API endpoints (log-only first)"
+    ],
+    [
+     "+",
+     "Admin permissions editable, ticked boxes grant access"
     ],
     [
      "~",
-     "test-database safety"
-    ],
-    [
-     "~",
-     "loyalty-points overwrite"
+     "remaining review items"
     ]
    ]
   },
@@ -735,10 +969,15 @@
    ],
    "problem": "An October 2026 audit of the storefront listed issues across security, performance and architecture.",
    "work": [
-    "Working through the audit items myself, one change per commit."
+    "Working through the audit items myself, one change per commit.",
+    "Shortened the storefront search-result cache from 5 minutes to 1 minute so a book that sells leaves the results quickly, with a test that pins the 60-second value (16 Nov)."
    ],
    "impact": "In progress.",
    "diff": [
+    [
+     "+",
+     "search cache 5 min to 1 min, so sold books drop out fast"
+    ],
     [
      "~",
      "security · performance · architecture"
@@ -784,30 +1023,37 @@
    "title": "Version 2 architecture proposal",
    "system": "Storefront + POS",
    "status": "proposal",
-   "summary": "Proposed merging both systems into one Laravel 13 application with a shared schema. Architecture, tool set, ERD and schema docs delivered to the CTO.",
+   "summary": "Proposed merging the storefront and the POS into one server-rendered Laravel 13 application on one shared database, with no change to what users see. Written for the CTO as a draft for review.",
    "tools": [
     "Laravel 13 (proposed)",
     "PHP 8.4 (proposed)",
-    "MySQL 8.4",
+    "Livewire",
+    "MySQL 8.0 / 8.4",
     "Docker",
     "DigitalOcean"
    ],
-   "problem": "Two codebases on different frameworks write to one database with no shared schema definition, which is how bugs like the −9,998 stock record get in.",
+   "problem": "Two codebases on different frameworks write to one database with no shared schema definition and almost no declared foreign keys. That is one reason bugs like the -9,998 stock record can get in.",
    "work": [
-    "One Laravel 13 / PHP 8.4 application: POS and storefront code in separate namespaces, sharing base Eloquent models (Product, Sale, Customer, Warehouse), with a single migrations folder as the only source of truth for the schema.",
-    "Both front ends and every business process stay as they are. Only the backend and database change.",
-    "Stay on DigitalOcean's managed MySQL instead of running our own server, and prepare for MySQL 8.4, which I develop against locally in Docker next to 8.0.",
-    "Drop the unused legacy accounting tables, reuse the paid APIs we already have, and allow no negative values anywhere in the schema."
+    "Proposed one Laravel 13 application: POS and storefront code in separate folders (app/Pos, app/Website) over one shared Domain layer, with a single migrations folder as the only source of truth for the schema.",
+    "Both front ends and every business process stay as they are. Only the backend and the database change. I recommended keeping the interfaces server-rendered, which dropped an earlier plan for two new single-page apps.",
+    "Every write to money, stock, vouchers and points goes through one Action that runs in one database transaction and is safe to repeat. A dependency rule keeps the POS and storefront layers from calling each other, and an automated architecture test would fail the build if it is broken.",
+    "Stay on DigitalOcean's managed MySQL instead of self-hosting a database, supporting MySQL 8.0 now and 8.4 when it is offered. I develop against 8.4 locally in Docker beside 8.0.",
+    "Drop the unused legacy accounting tables and reuse the paid APIs the business already has, so there is no new spend.",
+    "Each statement in the proposal is labelled by where it comes from: my notes, figures recomputed from the database dumps, a design proposal, or still open and not verified. The proposal lists eight decisions it asks the CTO to make, including how a no-negative-values rule fits the POS overselling setting."
    ],
-   "impact": "A concrete, costed path off the legacy stack with no change for users. Currently at proposal stage.",
+   "impact": "A reviewable plan for moving off the legacy stack with no change for users. It is a proposal: no cutover date, effort estimate or delivery plan has been agreed, and none of it is built.",
    "diff": [
     [
      "+",
-     "one app, one migrations folder, shared models"
+     "one app, one migrations folder, one shared Domain layer"
+    ],
+    [
+     "+",
+     "every write through a transactional, repeatable Action"
     ],
     [
      "~",
-     "proposal delivered to CTO"
+     "draft proposal for the CTO: awaiting decisions, no estimate yet"
     ]
    ]
   },

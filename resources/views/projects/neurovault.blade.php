@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>NeuroVault — Brian Hinga</title>
-        <meta name="description" content="NeuroVault: a ground-up rebuild of a legacy CodeIgniter 3 POS system into a Laravel 13 REST API with a React 18/TypeScript frontend.">
+        <meta name="description" content="NeuroVault: an independent project rebuilding a legacy-style CodeIgniter 3 point-of-sale as a Laravel 13 REST API with a React 18 and TypeScript frontend.">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=space-grotesk:500,600,700|inter:400,500,600|jetbrains-mono:400,500" rel="stylesheet" />
@@ -33,34 +33,63 @@
 
                 <div class="flex items-center gap-3 mb-6">
                     <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: var(--color-leaf);">in progress</span>
-                    <span class="font-mono text-xs text-white/40">started June 2026</span>
+                    <span class="font-mono text-xs text-white/60">independent project &middot; started June 2026</span>
                 </div>
 
                 <h1 class="font-display font-semibold text-4xl sm:text-5xl mb-6 text-balance">NeuroVault</h1>
-                <p class="text-xl text-white/70 leading-relaxed max-w-2xl mb-10 text-balance">
-                    A ground-up rebuild of Terra Softworks' flagship POS system &mdash; from a legacy
-                    CodeIgniter 3 codebase into a Laravel 13 REST API with a React 18/TypeScript frontend.
+                <p class="text-xl text-white/75 leading-relaxed max-w-2xl mb-10 text-balance">
+                    My own full-stack rebuild of a legacy CodeIgniter 3 point-of-sale, as a Laravel 13 REST API
+                    with a React 18 and TypeScript frontend. Built to learn what that system looks like when its
+                    problems are designed out rather than patched.
                 </p>
 
                 <div class="flex flex-wrap gap-2 mb-6">
                     @foreach (['Laravel 13', 'React 18', 'TypeScript', 'Sanctum', 'Spatie RBAC', 'MySQL', 'Zustand'] as $tag)
-                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
                     @endforeach
                 </div>
 
-                <div class="flex items-center gap-2 mb-16 font-mono text-xs text-white/40">
-                    <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--color-tangerine); box-shadow: 0 0 6px var(--color-tangerine);"></span>
-                    <span class="font-bold">Currently running locally during final QA &mdash; deployment write-up coming soon.</span>
+                <div class="flex items-center gap-2 mb-10 font-mono text-xs text-white/60">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: var(--color-tangerine); box-shadow: 0 0 6px var(--color-tangerine);" aria-hidden="true"></span>
+                    <span class="font-bold">Runs locally; not deployed yet.</span>
                 </div>
+
+                {{-- Status: built vs not yet --}}
+                <section class="mb-16">
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// what is built, and what is not</div>
+                    <div class="grid md:grid-cols-2 gap-6 max-w-4xl">
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="font-mono text-xs text-[var(--color-leaf)] mb-3">implemented and tested locally</div>
+                            <ul class="space-y-2 text-white/75 text-[15px] leading-relaxed">
+                                <li>REST API: about 230 routes, token auth and role-based access</li>
+                                <li>POS terminal, split-tender payments, e-vouchers, receipts, metrics dashboard</li>
+                                <li>450 automated tests across 36 test files, run against a separate database</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="font-mono text-xs text-[var(--color-tangerine)] mb-3">not done yet</div>
+                            <ul class="space-y-2 text-white/75 text-[15px] leading-relaxed">
+                                <li>Deployment (planned: hosted API and frontend, hosted MySQL)</li>
+                                <li>Benchmarked before and after timings, so no speed claims are made on this page</li>
+                                <li>Use by real shop staff: it has not run a real shop</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
 
                 {{-- Why rebuild --}}
                 <section class="mb-16">
                     <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// the problem</div>
-                    <p class="text-white/70 leading-relaxed max-w-4xl">
-                        The company's live POS ran on CodeIgniter 3 &mdash; functional, but past the point where
-                        adding features safely was straightforward. Rather than keep extending it, I'm leading
-                        a full rebuild onto a Laravel 13 REST API with a decoupled React/TypeScript frontend,
-                        while the legacy system keeps running production in parallel.
+                    <p class="text-white/75 leading-relaxed max-w-4xl">
+                        The point-of-sale I work on at Terra Softworks runs on CodeIgniter 3. It works, but it
+                        started with no automated tests and a codebase where adding a feature safely is slow.
+                        NeuroVault is my independent answer to &ldquo;what would this look like on a modern stack?&rdquo;
+                        It is not a company project and does not replace the live system. It models the same
+                        domain: books, stock across warehouses, sales, payments, e-vouchers and reports.
+                    </p>
+                    <p class="text-white/55 text-sm leading-relaxed max-w-4xl mt-4">
+                        Separately, I have written a V2 architecture proposal for the live systems; see the
+                        <a href="{{ route('projects.half-priced-books.show', ['slug' => 'v2-architecture']) }}" class="underline underline-offset-4" style="color: var(--color-tangerine);">Half Priced Books write-up</a>.
                     </p>
                 </section>
 
@@ -70,8 +99,9 @@
                     <ul class="space-y-4 text-white/70 leading-relaxed">
                         <li class="flex gap-3">
                             <span style="color: var(--color-leaf);">&gt;</span>
-                            <span><span class="text-white">71 Eloquent models, 110+ REST endpoints</span> mapping the
-                            full legacy schema, with role-based access control via Sanctum + Spatie Permissions.</span>
+                            <span><span class="text-white">71 Eloquent models and about 230 API routes</span> mapping the
+                            full legacy schema. Authentication is token-based (Sanctum) and authorization is
+                            role-based (Spatie Permissions: admin, manager, cashier).</span>
                         </li>
                         <li class="flex gap-3">
                             <span style="color: var(--color-leaf);">&gt;</span>
@@ -89,28 +119,106 @@
                         </li>
                         <li class="flex gap-3">
                             <span style="color: var(--color-leaf);">&gt;</span>
-                            <span><span class="text-white">An isolated test database</span> seeded from production-scale
-                            data (80k products, 68k sales), with transactional test isolation and custom
-                            authentication traits for role-based scenarios.</span>
+                            <span><span class="text-white">An isolated test database</span> loaded at realistic scale
+                            (about 80,000 products and 68,000 sales), with each test wrapped in a transaction that is
+                            rolled back, and helper traits that act as a user of a given role.</span>
                         </li>
                     </ul>
-                    <p class="font-mono text-xs text-white/30 mt-6">
-                        note: all data referenced above (products, sales, customers) comes from a seeded/staging
-                        data dump used for development and testing &mdash; not real production or customer data.
-                    </p>
+
+                    {{-- Architecture diagram --}}
+                    <figure class="mt-10 max-w-4xl">
+                        <svg viewBox="0 0 880 250" role="img" aria-labelledby="nv-arch-title nv-arch-desc" class="w-full h-auto">
+                            <title id="nv-arch-title">NeuroVault architecture</title>
+                            <desc id="nv-arch-desc">A React and TypeScript single-page app calls a Laravel 13 REST API over HTTPS with a Sanctum token. The API checks roles with Spatie Permissions and reads and writes a MySQL database. A separate Books lookup service uses hashed API keys and its own database. Tests run against a separate MySQL test database.</desc>
+                            <defs>
+                                <marker id="nv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,0.55)"/></marker>
+                            </defs>
+                            <g font-family="JetBrains Mono, monospace" font-size="13" fill="#fff">
+                                <rect x="10" y="60" width="200" height="90" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.3)"/>
+                                <text x="110" y="95" text-anchor="middle">React 18 + TypeScript</text>
+                                <text x="110" y="118" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">POS, dashboard, Zustand</text>
+
+                                <rect x="330" y="30" width="230" height="150" rx="10" fill="rgba(245,143,32,0.10)" stroke="rgba(245,143,32,0.7)"/>
+                                <text x="445" y="62" text-anchor="middle">Laravel 13 REST API</text>
+                                <text x="445" y="88" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">~230 routes</text>
+                                <text x="445" y="108" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">Sanctum token auth</text>
+                                <text x="445" y="128" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">Spatie roles / permissions</text>
+                                <text x="445" y="148" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">cached reports (60-300 s)</text>
+
+                                <rect x="680" y="30" width="190" height="80" rx="10" fill="rgba(70,116,52,0.18)" stroke="rgba(70,116,52,0.9)"/>
+                                <text x="775" y="62" text-anchor="middle">MySQL</text>
+                                <text x="775" y="84" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">71 tables, FULLTEXT</text>
+
+                                <rect x="680" y="140" width="190" height="80" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.3)" stroke-dasharray="5 4"/>
+                                <text x="775" y="172" text-anchor="middle">MySQL test DB</text>
+                                <text x="775" y="194" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">450 tests, rolled back</text>
+
+                                <rect x="330" y="200" width="230" height="40" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.3)"/>
+                                <text x="445" y="225" text-anchor="middle" font-size="12">Books lookup, hashed API keys</text>
+                            </g>
+                            <g stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none" marker-end="url(#nv-arrow)">
+                                <path d="M210 105 H328"/>
+                                <path d="M560 70 H678"/>
+                                <path d="M560 160 H678" stroke-dasharray="5 4"/>
+                            </g>
+                        </svg>
+                        <figcaption class="font-mono text-xs text-white/60 mt-3">Simplified. The Books lookup service is separate from the core POS and has its own database.</figcaption>
+                    </figure>
+                </section>
+
+                {{-- Technical challenges --}}
+                <section class="mb-16">
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// technical challenges</div>
+                    <ul class="space-y-4 text-white/70 leading-relaxed max-w-4xl">
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Authorization that tests can exercise.</span> Roles are seeded under the
+                            API guard, but Spatie&rsquo;s role assignment checks against the default guard and fails. The test helper
+                            therefore creates a throwaway authenticated user and writes the role link directly, so every role
+                            scenario can be tested.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Data integrity inherited from the legacy schema.</span> The controller
+                            audit (describe each table, diff against the insert arrays) found inserts into columns that do not
+                            exist and required columns that were never filled. Failures that used to be swallowed now log the real
+                            error.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Search over a large catalogue.</span> Product search queries FULLTEXT
+                            indexes on name and author with <code class="font-mono text-sm">MATCH ... AGAINST</code> instead of a
+                            leading-wildcard <code class="font-mono text-sm">LIKE</code>, which cannot use an index. I have not yet
+                            benchmarked the difference, so I am not claiming one.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Expensive reports.</span> Reporting and dashboard endpoints are cached
+                            for 60 to 300 seconds, trading a little freshness for far fewer heavy queries.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                {{-- Evidence --}}
+                <section class="mb-16">
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// evidence</div>
+                    <ul class="space-y-2 text-white/70 leading-relaxed max-w-4xl">
+                        <li class="flex gap-3"><span style="color: var(--color-leaf);">&gt;</span><span>78 commits since the first on 16 June 2026, in a private repository.</span></li>
+                        <li class="flex gap-3"><span style="color: var(--color-leaf);">&gt;</span><span>450 PHPUnit test methods in 36 files, run against a separate test database. The repository is private; I am happy to walk through it in an interview.</span></li>
+                        <li class="flex gap-3"><span style="color: var(--color-leaf);">&gt;</span><span>Screenshots of the working app below.</span></li>
+                    </ul>
                 </section>
 
                 {{-- Performance --}}
                 <section class="mb-16">
                     <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// performance</div>
                     <div class="glass-card rounded-xl p-6 font-mono text-sm">
-                        <div class="text-white/40 mb-3">$ product search &mdash; 1.26M row table</div>
-                        <div class="mb-1" style="color: var(--color-tangerine);">&minus; leading-wildcard LIKE queries, full table scans</div>
-                        <div style="color: var(--color-leaf);">+ MySQL full-text search index</div>
-                        <div class="mt-4 text-white/40 mb-3">$ dashboard &amp; reporting endpoints</div>
+                        <div class="text-white/60 mb-3">$ product search &mdash; catalogue of about 80,000 products</div>
+                        <div style="color: var(--color-leaf);">+ MySQL FULLTEXT index on name and author, queried with MATCH ... AGAINST</div>
+                        <div class="mt-4 text-white/60 mb-3">$ dashboard &amp; reporting endpoints</div>
                         <div style="color: var(--color-leaf);">+ response caching, 60&ndash;300s TTL</div>
                     </div>
-                    <p class="text-white/50 text-sm mt-4">
+                    <p class="text-white/65 text-sm mt-4">
                         Exact before/after timings are pending a clean benchmark run once the migration is further
                         along &mdash; will update with real numbers.
                     </p>
@@ -183,7 +291,7 @@
                             @endforeach
                         </div>
                         <div class="flex items-center justify-between gap-4 px-5 py-3">
-                            <p class="font-mono text-xs text-white/40" id="nv-caption">{!! $nvShots[0]['caption'] !!}</p>
+                            <p class="font-mono text-xs text-white/60" id="nv-caption">{!! $nvShots[0]['caption'] !!}</p>
                             <div class="flex gap-1.5 shrink-0">
                                 @foreach ($nvShots as $i => $shot)
                                     <button type="button" data-dot="{{ $i }}" aria-label="Show screenshot {{ $i + 1 }}"
@@ -193,7 +301,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="font-mono text-xs text-white/30 px-1 mt-2">click the dots to browse &mdash; sign-in, dashboard, POS, checkout, split payment, and receipt</p>
+                    <p class="font-mono text-xs text-white/55 px-1 mt-2">click the dots to browse &mdash; sign-in, dashboard, POS, checkout, split payment, and receipt</p>
 
                     <script>
                         (function () {
@@ -241,7 +349,7 @@
             </article>
 
             <footer class="px-6 py-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/30">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
                         <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">github</a>

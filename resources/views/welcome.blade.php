@@ -4,8 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Brian Hinga — Full-Stack Engineer</title>
-        <meta name="description" content="Brian Hinga Njoroge — Full-stack software engineer specialising in Laravel and React/TypeScript, with a background in Information Security. Based in Nairobi, Kenya.">
+        <title>Brian Hinga — Software Engineer (Laravel, React, TypeScript)</title>
+        <meta name="description" content="Brian Hinga Njoroge — Junior Software Engineer in Nairobi, Kenya. I build and maintain live e-commerce and point-of-sale systems in Laravel, CodeIgniter, React and TypeScript, with a background in Information Security.">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -15,6 +15,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-[var(--color-bg)] text-white antialiased">
+
+        <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded font-mono text-sm" style="background: var(--color-tangerine); color: #1f1f1f;">skip to content</a>
 
         {{-- Fixed doodle wallpaper texture layer --}}
         <div class="fixed inset-0 wallpaper-layer pointer-events-none z-0" style="background-image: url('{{ asset('images/doodle-wallpaper.webp') }}');"></div>
@@ -28,14 +30,15 @@
 
             {{-- ============ NAV ============ --}}
             <header class="fixed top-0 inset-x-0 z-50 glass-nav">
-                <nav class="w-full px-6 sm:px-10 h-16 grid grid-cols-[1fr_auto_1fr] items-center">
+                <nav aria-label="Main" class="w-full px-6 sm:px-10 h-16 grid grid-cols-[1fr_auto_1fr] items-center">
                     <a href="#top" class="justify-self-start font-mono text-sm text-white/90 tracking-tight">
                         <img src="{{ asset('images/bh-logo.svg') }}" alt="Brian Hinga" width="40" height="48" class="h-12 w-auto">
                     </a>
                     <div class="hidden md:flex items-center gap-[90px] font-mono text-[13px] text-white/60 justify-self-center">
-                        <a href="#about" class="hover:text-white transition-colors">about</a>
+                        <a href="#experience" class="hover:text-white transition-colors">experience</a>
                         <a href="#projects" class="hover:text-white transition-colors">projects</a>
                         <a href="#skills" class="hover:text-white transition-colors">skills</a>
+                        <a href="#approach" class="hover:text-white transition-colors">approach</a>
                         <a href="#contact" class="hover:text-white transition-colors">contact</a>
                     </div>
                     <a href="mailto:hingabayo@gmail.com"
@@ -49,7 +52,7 @@
             {{-- ============ MOBILE BOTTOM NAV ============ --}}
             <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t" style="background: var(--color-bg); border-color: rgba(255,255,255,0.08);">
                 <div class="w-full px-2 h-16 grid grid-cols-4 items-center text-white/60">
-                    <a href="#about" aria-label="About" class="flex items-center justify-center hover:text-white transition-colors">
+                    <a href="#experience" aria-label="Experience" class="flex items-center justify-center hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" style="width:24px;height:24px;flex-shrink:0;">
                             <circle cx="12" cy="8" r="3.5"></circle>
                             <path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"></path>
@@ -74,6 +77,8 @@
                 </div>
             </nav>
 
+            <main id="main">
+
             {{-- ============ HERO ============ --}}
             <section id="top" class="min-h-screen flex items-center px-6 pt-16">
                 <div class="max-w-[1600px] mx-auto w-full py-20">
@@ -81,25 +86,28 @@
 
                     <div class="lg:col-span-3">
                         <div class="font-mono text-sm text-[var(--color-leaf)] mb-6 flex items-center gap-2">
-                            <span class="inline-block w-2 h-2 rounded-full" style="background: var(--color-leaf); box-shadow: 0 0 8px var(--color-leaf);"></span>
-                            available for opportunities
+                            <span class="inline-block w-2 h-2 rounded-full" style="background: var(--color-leaf); box-shadow: 0 0 8px var(--color-leaf);" aria-hidden="true"></span>
+                            open to opportunities
                         </div>
 
-                        <div class="font-mono text-base sm:text-lg text-white/50 mb-4">
-                            brian@terra-softworks:~$ whoami
-                        </div>
+                        <p class="font-mono text-base sm:text-lg text-white/70 mb-4">
+                            Brian Hinga Njoroge &middot; Junior Software Engineer &middot; Nairobi
+                        </p>
 
-                        <h1 class="font-display font-semibold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-balance mb-6">
-                            Brian Hinga Njoroge
+                        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-balance mb-6">
+                            I build and maintain the software that businesses run on.
                         </h1>
 
-                        <p class="text-lg sm:text-xl text-white/70 max-w-2xl leading-relaxed mb-10 text-balance">
-                            Full-stack software engineer building production systems in
-                            Laravel and React/TypeScript,
-                            holding a
-                            <button type="button" onclick="openDegreeModal()"
-                                class="font-bold hover:text-[var(--color-tangerine)] transition-colors cursor-pointer">Bachelor of Science in Information Security and Forensics</button>.
-                            Currently rebuilding a live commercial POS platform from the ground up.
+                        <p class="text-lg sm:text-xl text-white/75 max-w-2xl leading-relaxed mb-6 text-balance">
+                            I work on live e-commerce and point-of-sale systems for a Nairobi bookseller:
+                            M-Pesa payments, stock and reporting accuracy, and the tests that keep them reliable.
+                            My <button type="button" onclick="openDegreeModal()"
+                                class="font-bold underline decoration-white/30 underline-offset-4 hover:text-[var(--color-tangerine)] transition-colors cursor-pointer">BSc in Information Security and Forensics</button>
+                            shapes how I handle authentication and data integrity.
+                        </p>
+
+                        <p class="font-mono text-sm text-white/60 mb-10">
+                            PHP &middot; Laravel &middot; CodeIgniter &middot; React &middot; TypeScript &middot; MySQL
                         </p>
 
                         <div class="flex flex-wrap items-center gap-4">
@@ -108,28 +116,33 @@
                                style="background: var(--color-tangerine); color: #1f1f1f;"
                                onmouseover="this.style.background='var(--color-tangerine-hover)'"
                                onmouseout="this.style.background='var(--color-tangerine)'">
-                                view projects &rarr;
+                                view my work &rarr;
                             </a>
-                            <a href="https://github.com/redfang854" target="_blank" rel="noopener"
-                               class="font-mono text-sm px-6 py-3 rounded border text-white/80 hover:text-white transition-colors"
-                               style="border-color: rgba(255,255,255,0.18);">
-                                github.com/redfang854
+                            <a href="mailto:hingabayo@gmail.com"
+                               class="font-mono text-sm px-6 py-3 rounded border text-white/85 hover:text-white transition-colors"
+                               style="border-color: rgba(255,255,255,0.25);">
+                                let&rsquo;s work together
                             </a>
+                            @if (file_exists(public_path('Brian-Hinga-CV.pdf')))
+                                <a href="{{ asset('Brian-Hinga-CV.pdf') }}" download
+                                   class="font-mono text-sm px-6 py-3 rounded border text-white/85 hover:text-white transition-colors"
+                                   style="border-color: rgba(255,255,255,0.25);">
+                                    download CV
+                                </a>
+                            @endif
                         </div>
 
-                        <div class="mt-20 font-mono text-xs text-white/30 flex flex-wrap gap-x-8 gap-y-2">
+                        <div class="mt-16 font-mono text-xs text-white/55 flex flex-wrap gap-x-8 gap-y-2">
                             <span>nairobi, kenya</span>
-                            <span>bsc information security &amp; forensics — kca university</span>
+                            <span>bsc information security &amp; forensics &mdash; kca university</span>
                             <span>junior software engineer @ terra softworks</span>
-                            <a href="tel:+254797250532" class="hover:text-white/60 transition-colors">+254 797 250 532</a>
-                            <a href="mailto:hingabayo@gmail.com" class="hover:text-white/60 transition-colors">hingabayo@gmail.com</a>
                         </div>
                     </div>
 
                     <div class="lg:col-span-2 flex justify-center lg:justify-end">
                         <div class="relative w-full max-w-md">
-                            <div class="absolute inset-0 rounded-2xl" style="background: radial-gradient(ellipse at center, rgba(245,143,32,0.15), transparent 70%); filter: blur(24px);"></div>
-                            <img src="/images/profile.webp" alt="Brian Hinga Njoroge"
+                            <div class="absolute inset-0 rounded-2xl" style="background: radial-gradient(ellipse at center, rgba(245,143,32,0.15), transparent 70%); filter: blur(24px);" aria-hidden="true"></div>
+                            <img src="{{ asset('images/profile.webp') }}" alt="Portrait of Brian Hinga Njoroge"
                                  class="relative w-full rounded-2xl border"
                                  style="border-color: rgba(255,255,255,0.1);">
                         </div>
@@ -137,47 +150,78 @@
 
                 </div>
                 </div>
-                </div>
             </section>
 
-            {{-- ============ ABOUT ============ --}}
-            <section id="about" class="px-6 py-24 border-t scroll-mt-16" style="border-color: rgba(255,255,255,0.06);">
+            {{-- ============ EXPERIENCE ============ --}}
+            <section id="experience" class="px-6 py-24 border-t scroll-mt-16" style="border-color: rgba(255,255,255,0.06);">
                 <div class="max-w-[1600px] mx-auto">
-                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-8">~/about</div>
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-2">~/experience</div>
+                    <h2 class="font-display font-semibold text-3xl sm:text-4xl mb-6">Production experience</h2>
 
-                    <div class="grid lg:grid-cols-5 gap-12">
+                    <div class="grid lg:grid-cols-5 gap-10 mb-12">
                         <div class="lg:col-span-3">
-                            <p class="text-xl sm:text-2xl leading-relaxed text-white/85 text-balance font-display font-medium">
-                                I split my time between shipping features on a live e-commerce and POS platform,
-                                and leading a ground-up rebuild of that same system into a modern Laravel and
-                                React stack.
+                            <p class="text-white/75 leading-relaxed max-w-3xl">
+                                At Terra Softworks Limited in Nairobi I work on two live client systems for Half Priced Books Kenya:
+                                a Laravel 10 storefront and a CodeIgniter 3 point-of-sale that share one database of 80,000+ products.
+                                The work is mostly what real systems need: payments, stock that has to add up, reports people rely on,
+                                security fixes, and tests where there were none.
                             </p>
-                            <p class="mt-6 text-white/60 leading-relaxed max-w-xl">
-                                My background is in Information Security and Forensics, which shapes how I
-                                approach everything downstream of it &mdash; authentication, API design, data
-                                integrity, and the instinct to trace a bug all the way back to its root cause
-                                rather than patch the symptom. Promoted from intern to Junior Software Engineer
-                                in eight months on the strength of production features shipped independently.
+                            <p class="text-white/55 leading-relaxed max-w-3xl mt-4 text-sm">
+                                This is team work on shared codebases. Each write-up says what the problem was and what I did,
+                                and where a change was designed with or reviewed by the senior developer, it says so.
+                                Client code, data and screenshots are not shown here.
                             </p>
                         </div>
 
                         <div class="glass-card lg:col-span-2 rounded-xl p-6 font-mono text-sm">
-                            <div class="text-white/40 mb-4">// currently</div>
-                            <ul class="space-y-3 text-white/70">
-                                <li class="flex gap-3">
-                                    <span style="color: var(--color-leaf);">&gt;</span>
-                                    Leading the NeuroVault rebuild &mdash; Laravel 13 REST API + React 18/TypeScript
+                            <ol class="space-y-5 text-white/75">
+                                <li>
+                                    <div class="text-white">Junior Software Engineer</div>
+                                    <div class="text-white/60 text-xs">Terra Softworks Limited &middot; January 2026 &ndash; present</div>
                                 </li>
-                                <li class="flex gap-3">
-                                    <span style="color: var(--color-leaf);">&gt;</span>
-                                    Maintaining a live production POS &amp; e-commerce platform
+                                <li>
+                                    <div class="text-white">Software Engineering Intern</div>
+                                    <div class="text-white/60 text-xs">Terra Softworks Limited &middot; May 2025 &ndash; December 2025</div>
                                 </li>
-                                <li class="flex gap-3">
-                                    <span style="color: var(--color-leaf);">&gt;</span>
-                                    Based in Nairobi, working primarily on Ubuntu Linux
-                                </li>
-                            </ul>
+                            </ol>
                         </div>
+                    </div>
+
+                    @php
+                        $contributions = [
+                            ['slug' => 'e-voucher-system', 'title' => 'E-vouchers, end to end', 'tag' => 'built across both systems',
+                             'body' => 'Customers buy a voucher online with M-Pesa and spend it online or in a branch, but neither system understood the other\'s vouchers. I built it across the storefront and the POS, after agreeing the design with the senior developer, with server-side deductions on every redemption.'],
+                            ['slug' => 'stock-adjustment-negative-stock', 'title' => 'Stock adjustments that failed silently', 'tag' => 'diagnosed and fixed',
+                             'body' => 'Adjust Quantity reported success but changed nothing, because two required columns were never filled and the insert failed quietly. I fixed the insert and added a floor so stock cannot go below zero. One stock record had reached -9,998.'],
+                            ['slug' => 'query-statistics-pass', 'title' => 'Slow queries, measured', 'tag' => 'measured on a copy of the data',
+                             'body' => 'Using the database\'s own query statistics I rewrote the heaviest queries without touching the schema or indexes. The book-list count went from 1,400 ms to 233 ms and a single book from about 900 ms to 8 ms, with results compared by checksum.'],
+                            ['slug' => 'code-review-fixes', 'title' => 'Security and permissions fixes', 'tag' => 'from a senior code review',
+                             'body' => 'Twelve security fixes, secrets moved out of the code, a log-only gate on the website-to-POS API, and permission screens that now do what the ticked boxes say. Each change has tests, and the permission change defaults to existing access so nobody is locked out.'],
+                            ['slug' => 'pos-mpesa-stk-push', 'title' => 'M-Pesa payment requests at the till', 'tag' => 'in progress',
+                             'body' => 'The POS reuses the website\'s existing Daraja callback instead of adding a second public endpoint, and typed M-Pesa codes are verified on the server. Routing each payment to the branch\'s own Till is waiting on branch credentials.'],
+                            ['slug' => 'ci-and-testing', 'title' => 'From no tests to CI', 'tag' => 'set up in both codebases',
+                             'body' => 'PHPUnit in both repositories, including the CodeIgniter 3 POS, which has no built-in test tooling, a full-suite CI workflow on a fresh MySQL 8.0, and a PHP 7.2 syntax gate. 1,800+ test methods now guard changes.'],
+                        ];
+                    @endphp
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        @foreach ($contributions as $c)
+                            <article class="glass-card rounded-xl p-6 flex flex-col">
+                                <div class="font-mono text-xs text-[var(--color-leaf)] mb-3">{{ $c['tag'] }}</div>
+                                <h3 class="font-display font-semibold text-xl mb-3">{{ $c['title'] }}</h3>
+                                <p class="text-white/70 leading-relaxed text-[15px] mb-5">{{ $c['body'] }}</p>
+                                <a href="{{ route('projects.half-priced-books.show', ['slug' => $c['slug']]) }}"
+                                   class="mt-auto font-mono text-sm" style="color: var(--color-tangerine);">
+                                    read the write-up<span class="sr-only">: {{ $c['title'] }}</span> &rarr;
+                                </a>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="{{ route('projects.half-priced-books') }}" class="font-mono text-sm text-white/80 hover:text-white underline underline-offset-4 decoration-white/30">
+                            see all of the Half Priced Books work &rarr;
+                        </a>
                     </div>
                 </div>
             </section>
@@ -188,57 +232,28 @@
                     <div class="font-mono text-sm text-[var(--color-tangerine)] mb-2">~/projects</div>
                     <h2 class="font-display font-semibold text-3xl sm:text-4xl mb-12">Selected work</h2>
 
-                    <div class="grid md:grid-cols-2 gap-6">
-
-                        {{-- NeuroVault --}}
-                        <div class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: var(--color-leaf);">in progress</span>
-                                <span class="font-mono text-xs text-white/30">01 &mdash; flagship rebuild</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-2xl mb-3">NeuroVault</h3>
-                            <p class="text-white/65 leading-relaxed mb-5">
-                                Ground-up rebuild of a legacy CodeIgniter 3 POS system into a Laravel 13 REST API
-                                with a React 18/TypeScript frontend &mdash; 71 Eloquent models, 110+ endpoints, and
-                                RBAC via Sanctum + Spatie Permissions.
-                            </p>
-                            <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
-                                <div class="text-white/40 mb-2">// query performance, 1.26M-row product table</div>
-                                <div style="color: var(--color-leaf);">+ full-text search index, replacing leading-wildcard LIKE</div>
-                                <div style="color: var(--color-leaf);">+ caching layer, 60&ndash;300s TTL on reporting endpoints</div>
-                            </div>
-                            <div class="flex flex-wrap gap-2 mb-6">
-                                @foreach (['Laravel 13', 'React 18', 'TypeScript', 'Sanctum', 'MySQL'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
-                                @endforeach
-                            </div>
-                            <div class="mt-auto">
-                                <a href="{{ route('projects.neurovault') }}" class="font-mono text-sm inline-flex items-center gap-2 transition-colors" style="color: var(--color-tangerine);">
-                                    read the write-up &rarr;
-                                </a>
-                            </div>
-                        </div>
+                    <div class="grid lg:grid-cols-3 gap-6">
 
                         {{-- Half Priced Books --}}
-                        <div class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
+                        <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">live in production</span>
-                                <span class="font-mono text-xs text-white/30">02 &mdash; e-commerce &amp; pos</span>
+                                <span class="font-mono text-xs text-white/55">01 &mdash; professional work</span>
                             </div>
                             <h3 class="font-display font-semibold text-2xl mb-3">Half Priced Books</h3>
-                            <p class="text-white/65 leading-relaxed mb-5">
-                                Junior engineer on a live Laravel 10 storefront and a legacy CodeIgniter 3 POS that
-                                share a 72k-product database: M-Pesa payments, query performance, data-integrity
-                                fixes, CI from zero, a full documentation set, and the V2 architecture proposal.
+                            <p class="text-white/70 leading-relaxed mb-5">
+                                Junior engineer on a live Laravel 10 storefront and a CodeIgniter 3 POS that share a
+                                database of 80,000+ products: M-Pesa payments, query performance, data-integrity and
+                                security fixes, automated testing and CI, and a V2 architecture proposal.
                             </p>
                             <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
-                                <div class="text-white/40 mb-2">// SQL OR-join bug, deals &amp; listing queries</div>
-                                <div style="color: var(--color-tangerine);">&minus; OR-join stopping MySQL from using its indexes</div>
-                                <div style="color: var(--color-leaf);">+ rewritten join logic, found via query profiling</div>
+                                <div class="text-white/60 mb-2">// book-list query, timed on a copy of the 2 Nov data</div>
+                                <div style="color: var(--color-tangerine);">&minus; unused join and unbounded sub-queries</div>
+                                <div style="color: var(--color-leaf);">+ count query 1,400 ms &rarr; 233 ms, identical results</div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 @foreach (['Laravel 10', 'CodeIgniter 3', 'MySQL', 'M-Pesa Daraja', 'PHPUnit', 'GitHub Actions'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-auto">
@@ -246,57 +261,65 @@
                                     read the case studies &rarr;
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
-                        {{-- APEX --}}
-                        <div class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
+                        {{-- NeuroVault --}}
+                        <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
                             <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: var(--color-leaf);">live</span>
-                                <span class="font-mono text-xs text-white/30">03 &mdash; personal project</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">in progress</span>
+                                <span class="font-mono text-xs text-white/55">02 &mdash; independent project</span>
                             </div>
-                            <h3 class="font-display font-semibold text-2xl mb-3">APEX</h3>
-                            <p class="text-white/65 leading-relaxed mb-5">
-                                A multi-sport data dashboard covering six sports with live API integrations,
-                                a 79,000+ match historical database, and AI-generated driver bios. Built,
-                                deployed, and maintained solo.
+                            <h3 class="font-display font-semibold text-2xl mb-3">NeuroVault</h3>
+                            <p class="text-white/70 leading-relaxed mb-5">
+                                My own full-stack rebuild of the kind of legacy CodeIgniter 3 POS I maintain at work:
+                                a Laravel 13 REST API with a React 18 and TypeScript frontend. 71 models, about 230
+                                routes, role-based access with Sanctum and Spatie Permissions, and 450 automated tests.
                             </p>
                             <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
-                                <div class="text-white/40 mb-2">// historical data layer, neon postgresql</div>
-                                <div style="color: var(--color-leaf);">+ 52,649 football matches &middot; 26,380 F1 results</div>
+                                <div class="text-white/60 mb-2">// search and reporting, 80k-product catalogue</div>
+                                <div style="color: var(--color-leaf);">+ FULLTEXT search on product name and author</div>
+                                <div style="color: var(--color-leaf);">+ 60&ndash;300 s caching on reporting endpoints</div>
+                                <div class="text-white/60 mt-2">benchmark timings: pending</div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
-                                @foreach (['React', 'Vite', 'Neon Postgres', 'Supabase', 'Groq API'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                                @foreach (['Laravel 13', 'React 18', 'TypeScript', 'Sanctum', 'MySQL'] as $tag)
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
+                                @endforeach
+                            </div>
+                            <div class="mt-auto">
+                                <a href="{{ route('projects.neurovault') }}" class="font-mono text-sm inline-flex items-center gap-2 transition-colors" style="color: var(--color-tangerine);">
+                                    read the case study &rarr;
+                                </a>
+                            </div>
+                        </article>
+
+                        {{-- APEX --}}
+                        <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">live</span>
+                                <span class="font-mono text-xs text-white/55">03 &mdash; independent project</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-2xl mb-3">APEX</h3>
+                            <p class="text-white/70 leading-relaxed mb-5">
+                                A dashboard for six sports, built and maintained solo: live data through allow-listed
+                                serverless proxies, a historical F1 layer of 26,000+ results on Neon Postgres, 266 passing tests,
+                                and CI that fails the build if a secret ends up in the bundle.
+                            </p>
+                            <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
+                                <div class="text-white/60 mb-2">// honest data</div>
+                                <div style="color: var(--color-leaf);">+ football and F1 live; WRC, boxing and rugby labelled as snapshots</div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                @foreach (['React 19', 'Vite', 'Vercel Functions', 'Neon Postgres', 'Vitest'] as $tag)
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-auto">
                                 <a href="{{ route('projects.apex') }}" class="font-mono text-sm inline-flex items-center gap-2 transition-colors" style="color: var(--color-tangerine);">
-                                    read the write-up &rarr;
+                                    read the case study &rarr;
                                 </a>
                             </div>
-                        </div>
-
-                        {{-- hinga-dev --}}
-                        <div class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">this site</span>
-                                <span class="font-mono text-xs text-white/30">04 &mdash; meta</span>
-                            </div>
-                            <h3 class="font-display font-semibold text-2xl mb-3">hinga-dev</h3>
-                            <p class="text-white/65 leading-relaxed mb-5">
-                                This portfolio itself &mdash; a Laravel 12 site with a custom design system:
-                                a Sea Grey / Leaf Green / Tangerine palette, a low-opacity dev-doodle texture
-                                layer, and a filesystem-inspired section structure.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mb-6">
-                                @foreach (['Laravel 12', 'Tailwind v4', 'Vite 7'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
-                                @endforeach
-                            </div>
-                            <div class="mt-auto">
-                                <span class="font-mono text-sm text-white/40">you're looking at it</span>
-                            </div>
-                        </div>
+                        </article>
 
                     </div>
                 </div>
@@ -306,43 +329,69 @@
             <section id="skills" class="px-6 py-24 border-t scroll-mt-16" style="border-color: rgba(255,255,255,0.06);">
                 <div class="max-w-[1600px] mx-auto">
                     <div class="font-mono text-sm text-[var(--color-tangerine)] mb-2">~/skills</div>
-                    <h2 class="font-display font-semibold text-3xl sm:text-4xl mb-12">Toolbox</h2>
+                    <h2 class="font-display font-semibold text-3xl sm:text-4xl mb-3">What I can do, and where I&rsquo;ve done it</h2>
+                    <p class="text-white/65 max-w-2xl mb-12">Grouped by engineering responsibility, each with a real example you can check in the work above.</p>
 
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         @php
                             $skillGroups = [
-                                'Languages' => ['PHP 8', 'TypeScript', 'JavaScript (ES6+)', 'SQL', 'Python'],
-                                'Backend' => ['Laravel 10/13', 'REST API design', 'Sanctum', 'Spatie RBAC', 'PHPUnit'],
-                                'Frontend' => ['React 18', 'Vite', 'Zustand', 'Blade'],
-                                'Database' => ['MySQL', 'Schema design', 'Indexing', 'Full-text search'],
-                                'DevOps' => ['Git', 'GitHub Actions', 'DBeaver', 'Linux (Ubuntu)'],
-                                'Security' => ['Pen-testing fundamentals', 'Digital forensics', 'Network security'],
+                                ['Backend engineering', ['PHP 8', 'Laravel 10 / 12 / 13', 'CodeIgniter 3', 'REST APIs'], 'NeuroVault API: about 230 routes with token auth and role-based access. Live Laravel 10 storefront and CodeIgniter 3 POS at work.'],
+                                ['Frontend engineering', ['React', 'TypeScript', 'Vite', 'Zustand', 'jQuery / DataTables'], 'NeuroVault POS terminal with split-tender payments; APEX six-sport dashboard with one lazy-loaded route per sport.'],
+                                ['Database engineering', ['MySQL', 'PostgreSQL', 'Indexing', 'FULLTEXT search', 'Query profiling'], 'Book-list count query 1,400 ms to 233 ms; an OR-join that stopped MySQL using its indexes, found by profiling.'],
+                                ['System integration', ['M-Pesa Daraja (STK Push)', 'External sports and book APIs', 'Callbacks and webhooks'], 'STK Push for orders and e-vouchers; one shared Daraja callback for storefront and POS; APEX across several third-party feeds.'],
+                                ['Software quality', ['PHPUnit', 'Vitest', 'GitHub Actions', 'Debugging'], '1,800+ tests across the two client repositories, 450 in NeuroVault, 266 in APEX, each run in CI.'],
+                                ['Application security', ['Authentication and RBAC', 'Prepared statements', 'Secrets management', 'Allow-listed proxies'], 'Twelve review fixes at work, secrets moved out of code, an open API proxy closed in APEX. Background in digital forensics and network security.'],
                             ];
                         @endphp
 
-                        @foreach ($skillGroups as $group => $items)
-                            <div>
-                                <div class="font-mono text-xs text-white/40 mb-3">{{ $group }}</div>
-                                <div class="flex flex-wrap gap-2">
+                        @foreach ($skillGroups as [$group, $items, $evidence])
+                            <div class="glass-card rounded-xl p-6">
+                                <h3 class="font-display font-semibold text-lg mb-3">{{ $group }}</h3>
+                                <div class="flex flex-wrap gap-2 mb-4">
                                     @foreach ($items as $item)
-                                        <span class="text-sm px-3 py-1.5 rounded border text-white/75" style="border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">{{ $item }}</span>
+                                        <span class="text-sm px-3 py-1 rounded border text-white/80" style="border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);">{{ $item }}</span>
                                     @endforeach
                                 </div>
+                                <p class="text-sm text-white/65 leading-relaxed">{{ $evidence }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                    <p class="font-mono text-xs text-white/55 mt-6">Also: Git, Linux (Ubuntu), Python scripting, DBeaver.</p>
+                </div>
+            </section>
+
+            {{-- ============ APPROACH ============ --}}
+            <section id="approach" class="px-6 py-24 border-t scroll-mt-16" style="border-color: rgba(255,255,255,0.06);">
+                <div class="max-w-[1600px] mx-auto">
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-2">~/approach</div>
+                    <h2 class="font-display font-semibold text-3xl sm:text-4xl mb-12">How I approach engineering</h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        @foreach ([
+                            ['Find the root cause before patching', 'The stock adjustment that showed success while saving nothing, the cart that stayed full after a sale, and the scanned items that reordered themselves each had a different cause behind the symptom. Fixing the cause meant the same bug could not come back in another form.'],
+                            ['Prove it with tests', 'The client repositories went from no tests to 1,800+, and in APEX I checked key tests by reintroducing the bug they guard against and confirming they fail.'],
+                            ['Measure before claiming', 'I removed an estimated "billion row comparisons" figure from my own write-up because I had never measured it. Performance claims on this site are timings from a real copy of the data, and NeuroVault\'s are marked pending until I have them.'],
+                            ['Do not break what is live', 'The API gate ships log-only first, Admin permissions default to what Admin can already do so nobody is locked out, and the till\'s M-Pesa push stays off the live path until it is finished.'],
+                        ] as [$title, $body])
+                            <div class="glass-card rounded-xl p-6">
+                                <h3 class="font-display font-semibold text-xl mb-3">{{ $title }}</h3>
+                                <p class="text-white/70 leading-relaxed">{{ $body }}</p>
                             </div>
                         @endforeach
                     </div>
                 </div>
             </section>
 
-            {{-- ============ CONTACT / FOOTER ============ --}}
+            {{-- ============ CONTACT ============ --}}
             <section id="contact" class="px-6 py-24 border-t scroll-mt-16" style="border-color: rgba(255,255,255,0.06);">
                 <div class="max-w-[1600px] mx-auto text-center">
                     <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">~/contact</div>
                     <h2 class="font-display font-semibold text-3xl sm:text-5xl mb-6 text-balance">
-                        Let's build something that has to work.
+                        Have a software project or an engineering role in mind? Let&rsquo;s talk.
                     </h2>
-                    <p class="text-white/60 max-w-xl mx-auto mb-10">
-                        Open to new opportunities. The fastest way to reach me is email.
+                    <p class="text-white/70 max-w-xl mx-auto mb-10">
+                        I&rsquo;m open to engineering roles and to well-scoped projects.
+                        Email is the fastest way to reach me.
                     </p>
                     <div class="flex flex-wrap items-center justify-center gap-4">
                         <a href="mailto:hingabayo@gmail.com"
@@ -352,27 +401,41 @@
                            onmouseout="this.style.background='var(--color-tangerine)'">
                             hingabayo@gmail.com
                         </a>
-                        <a href="tel:+254797250532"
-                           class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/80 hover:text-white border transition-colors"
-                           style="border-color: rgba(255,255,255,0.18);">
-                            +254 797 250 532
-                        </a>
                         <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener"
-                           class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/80 hover:text-white border transition-colors"
-                           style="border-color: rgba(255,255,255,0.18);">
+                           class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
+                           style="border-color: rgba(255,255,255,0.25);">
                             linkedin
+                        </a>
+                        <a href="https://github.com/redfang854" target="_blank" rel="noopener"
+                           class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
+                           style="border-color: rgba(255,255,255,0.25);">
+                            github
+                        </a>
+                        @if (file_exists(public_path('Brian-Hinga-CV.pdf')))
+                            <a href="{{ asset('Brian-Hinga-CV.pdf') }}" download
+                               class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
+                               style="border-color: rgba(255,255,255,0.25);">
+                                download CV
+                            </a>
+                        @endif
+                        <a href="tel:+254797250532"
+                           class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
+                           style="border-color: rgba(255,255,255,0.25);">
+                            +254 797 250 532
                         </a>
                     </div>
                 </div>
             </section>
 
+            </main>
+
             <footer class="px-6 py-8 pb-24 md:pb-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/30">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
-                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">github</a>
-                        <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">linkedin</a>
-                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white/60 transition-colors">email</a>
+                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white transition-colors">github</a>
+                        <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener" class="hover:text-white transition-colors">linkedin</a>
+                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white transition-colors">email</a>
                         <span>nairobi, kenya</span>
                     </div>
                 </div>

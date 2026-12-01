@@ -33,7 +33,7 @@
 
                 <div class="flex items-center gap-3 mb-6">
                     <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: var(--color-leaf);">live</span>
-                    <span class="font-mono text-xs text-white/40">independent project</span>
+                    <span class="font-mono text-xs text-white/60">independent project</span>
                 </div>
 
                 <h1 class="font-display font-semibold text-4xl sm:text-5xl mb-6 text-balance">APEX</h1>
@@ -54,7 +54,7 @@
 
                 <div class="flex flex-wrap gap-2 mb-16">
                     @foreach (['React 19', 'Vite', 'Vercel Functions', 'Neon Postgres', 'Upstash Redis', 'Vitest', 'GitHub Actions'] as $tag)
-                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/50" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
                     @endforeach
                 </div>
 
@@ -99,10 +99,68 @@
                             <span><span class="text-white">No accounts, by design.</span> An earlier version had sign-in, a live chat and an admin CMS. I removed all three once they stopped earning their keep &mdash; no personal data to protect, about 185&nbsp;KB less JavaScript, and four fewer write endpoints.</span>
                         </li>
                     </ul>
-                    <p class="font-mono text-xs text-white/30 mt-6">
+                    <p class="font-mono text-xs text-white/55 mt-6">
                         note: two early commits had an API key hard-coded in source. The key has been rotated, and CI
                         now fails on hard-coded keys, committed .env files, or anything secret-shaped in the built bundle.
                     </p>
+                </section>
+
+                {{-- Data lifecycle --}}
+                <section class="mb-16">
+                    <div class="font-mono text-sm text-[var(--color-tangerine)] mb-4">// how data gets to the screen</div>
+                    <figure class="max-w-4xl">
+                        <svg viewBox="0 0 900 270" role="img" aria-labelledby="apex-flow-title apex-flow-desc" class="w-full h-auto">
+                            <title id="apex-flow-title">APEX data lifecycle</title>
+                            <desc id="apex-flow-desc">Live football, F1 and UFC data and news feeds reach Vercel serverless functions, which add the API key, allow-list the endpoint, rate-limit with Upstash Redis and cache at the edge. F1 history is read from Neon Postgres. Rugby, boxing and WRC are labelled snapshots refreshed from Wikipedia by a script. The React app shows one route per sport.</desc>
+                            <defs>
+                                <marker id="apex-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,0.55)"/></marker>
+                            </defs>
+                            <g font-family="JetBrains Mono, monospace" font-size="13" fill="#fff">
+                                <rect x="10" y="20" width="210" height="130" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)"/>
+                                <text x="115" y="48" text-anchor="middle">Live sources</text>
+                                <text x="115" y="75" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">football-data.org</text>
+                                <text x="115" y="94" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">API-Football, Cito (UFC)</text>
+                                <text x="115" y="113" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">BBC / Autosport RSS</text>
+
+                                <rect x="10" y="175" width="210" height="75" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)" stroke-dasharray="5 4"/>
+                                <text x="115" y="205" text-anchor="middle">Snapshots</text>
+                                <text x="115" y="226" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">WRC, boxing, rugby</text>
+
+                                <rect x="300" y="20" width="250" height="130" rx="10" fill="rgba(245,143,32,0.10)" stroke="rgba(245,143,32,0.7)"/>
+                                <text x="425" y="48" text-anchor="middle">Vercel functions</text>
+                                <text x="425" y="75" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">key added server-side</text>
+                                <text x="425" y="94" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">allow-listed endpoints</text>
+                                <text x="425" y="113" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">rate limit (Upstash), edge cache</text>
+
+                                <rect x="300" y="175" width="250" height="75" rx="10" fill="rgba(70,116,52,0.18)" stroke="rgba(70,116,52,0.9)"/>
+                                <text x="425" y="205" text-anchor="middle">Neon Postgres</text>
+                                <text x="425" y="226" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">F1 history, driver profiles</text>
+
+                                <rect x="640" y="60" width="250" height="150" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)"/>
+                                <text x="765" y="95" text-anchor="middle">React 19 app</text>
+                                <text x="765" y="122" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">one lazy route per sport</text>
+                                <text x="765" y="141" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">live vs snapshot labelled</text>
+                                <text x="765" y="160" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">race-safe fetch hook</text>
+                            </g>
+                            <g stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none" marker-end="url(#apex-arrow)">
+                                <path d="M220 85 H298"/>
+                                <path d="M550 85 H638"/>
+                                <path d="M550 212 H600 V160 H638"/>
+                                <path d="M220 212 H298" stroke-dasharray="5 4"/>
+                            </g>
+                        </svg>
+                        <figcaption class="font-mono text-xs text-white/60 mt-3">Simplified from the architecture doc in the repository. Live F1 results come straight from the public Jolpica API in the browser (no key), so they skip the functions. Snapshots are refreshed by a script and shipped with the app.</figcaption>
+                    </figure>
+                    <ul class="space-y-4 text-white/70 leading-relaxed max-w-4xl mt-8">
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Sources that disagree.</span> football-data.org and API-Football use different ids for the same club, so clubs are matched by search with a confidence threshold, and the match is cached in the browser because the ids never change.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span style="color: var(--color-leaf);">&gt;</span>
+                            <span><span class="text-white">Failures and gaps.</span> Live data never silently falls back to stale data, and sports with no free live source are labelled as snapshots rather than passed off as live.</span>
+                        </li>
+                    </ul>
                 </section>
 
                 {{-- Engineering --}}
@@ -162,7 +220,7 @@
                             @endforeach
                         </div>
                         <div class="flex items-center justify-between gap-4 px-5 py-3">
-                            <p class="font-mono text-xs text-white/40" id="apex-caption">{!! $apexShots[0]['caption'] !!}</p>
+                            <p class="font-mono text-xs text-white/60" id="apex-caption">{!! $apexShots[0]['caption'] !!}</p>
                             <div class="flex gap-1.5 shrink-0">
                                 @foreach ($apexShots as $i => $shot)
                                     <button type="button" data-dot="{{ $i }}" aria-label="Show screenshot {{ $i + 1 }}"
@@ -172,7 +230,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="font-mono text-xs text-white/30 px-1 mt-2">click the dots to browse &mdash; all six sports and the squad drill-down</p>
+                    <p class="font-mono text-xs text-white/55 px-1 mt-2">click the dots to browse &mdash; all six sports and the squad drill-down</p>
 
                     <script>
                         (function () {
@@ -217,7 +275,7 @@
                     </script>
                 </section>
 
-                <p class="text-white/40 text-sm">
+                <p class="text-white/60 text-sm">
                     Live at <a href="https://sports-dashboard-redfang.vercel.app" target="_blank" rel="noopener" class="underline" style="color: var(--color-tangerine);">sports-dashboard-redfang.vercel.app</a>
                     &mdash; source and docs on <a href="https://github.com/redfang854/sports-dashboard" target="_blank" rel="noopener" class="underline" style="color: var(--color-tangerine);">GitHub</a>
                     (<a href="https://github.com/redfang854/sports-dashboard/tree/main/docs" target="_blank" rel="noopener" class="underline" style="color: var(--color-tangerine);">architecture &amp; decisions</a>).
@@ -226,7 +284,7 @@
             </article>
 
             <footer class="px-6 py-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/30">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
                         <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">github</a>
