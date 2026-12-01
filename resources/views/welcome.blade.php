@@ -28,6 +28,9 @@
                 content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 2px;
                 background: var(--color-tangerine); border-radius: 0 0 2px 2px;
             }
+            nav[aria-label="Main"] [data-nav] { color: #b0b0b0; font-weight: 500; }
+            nav[aria-label="Main"] [data-nav]:hover { color: #fff; }
+            nav[aria-label="Main"] [data-nav][aria-current="true"] { color: #ff8a32 !important; }
             nav[aria-label="Main"] [data-nav][aria-current="true"]::after {
                 content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
                 background: var(--color-tangerine);
@@ -59,7 +62,7 @@
                     <a href="#top" class="justify-self-start font-mono text-sm text-white/90 tracking-tight">
                         <img src="{{ asset('images/bh-logo.svg') }}" alt="Brian Hinga" width="40" height="48" class="h-12 w-auto">
                     </a>
-                    <div class="hidden md:flex items-center font-mono text-[13px] text-white/70 justify-self-center" style="gap: clamp(1.5rem, 3.5vw, 3.5rem);">
+                    <div class="hidden md:flex items-center font-mono text-[14px] justify-self-center" style="gap: clamp(1.5rem, 3.5vw, 3.5rem);">
                         <a href="#experience" data-nav class="hover:text-white transition-colors">experience</a>
                         <a href="#projects" data-nav class="hover:text-white transition-colors">projects</a>
                         <a href="#skills" data-nav class="hover:text-white transition-colors">skills</a>
