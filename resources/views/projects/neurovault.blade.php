@@ -334,7 +334,7 @@
                     <script>
                         (function () {
                             var captions = @json(array_column($nvShots, 'caption'));
-                            var files = @json(array_map(fn ($s) => asset('images/neurovault/' . $s['src']), $nvShots));
+                            var files = @json(array_map(fn ($s) => '/images/neurovault/' . $s['src'], $nvShots));
                             var box = document.getElementById('nv-carousel');
                             var slides = box.querySelectorAll('.nv-slide');
                             var dots = box.querySelectorAll('.nv-dot');

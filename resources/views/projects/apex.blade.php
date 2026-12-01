@@ -260,7 +260,7 @@
                     <script>
                         (function () {
                             var captions = @json(array_column($apexShots, 'caption'));
-                            var files = @json(array_map(fn ($s) => asset('images/apex/' . $s['src']), $apexShots));
+                            var files = @json(array_map(fn ($s) => '/images/apex/' . $s['src'], $apexShots));
                             var box = document.getElementById('apex-carousel');
                             var slides = box.querySelectorAll('.apex-slide');
                             var dots = box.querySelectorAll('.apex-dot');
