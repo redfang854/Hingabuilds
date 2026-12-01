@@ -20,6 +20,24 @@
 
         <!-- Styles / Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+            [data-nav] { position: relative; }
+            [data-nav][aria-current="true"] { color: var(--color-tangerine) !important; }
+            nav[aria-label="Sections"] [data-nav] { min-height: 48px; }
+            nav[aria-label="Sections"] [data-nav][aria-current="true"]::before {
+                content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 2px;
+                background: var(--color-tangerine); border-radius: 0 0 2px 2px;
+            }
+            nav[aria-label="Main"] [data-nav][aria-current="true"]::after {
+                content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+                background: var(--color-tangerine);
+            }
+            section[id] { scroll-margin-top: 5rem; }
+            @media (max-width: 767px) {
+                body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+                section[id] { scroll-margin-top: 1rem; }
+            }
+        </style>
     </head>
     <body class="bg-[var(--color-bg)] text-white antialiased">
 
@@ -41,12 +59,12 @@
                     <a href="#top" class="justify-self-start font-mono text-sm text-white/90 tracking-tight">
                         <img src="{{ asset('images/bh-logo.svg') }}" alt="Brian Hinga" width="40" height="48" class="h-12 w-auto">
                     </a>
-                    <div class="hidden md:flex items-center gap-8 lg:gap-12 font-mono text-[13px] text-white/60 justify-self-center">
-                        <a href="#experience" class="hover:text-white transition-colors">experience</a>
-                        <a href="#projects" class="hover:text-white transition-colors">projects</a>
-                        <a href="#skills" class="hover:text-white transition-colors">skills</a>
-                        <a href="#approach" class="hover:text-white transition-colors">approach</a>
-                        <a href="#contact" class="hover:text-white transition-colors">contact</a>
+                    <div class="hidden md:flex items-center font-mono text-[13px] text-white/70 justify-self-center" style="gap: clamp(1.5rem, 3.5vw, 3.5rem);">
+                        <a href="#experience" data-nav class="hover:text-white transition-colors">experience</a>
+                        <a href="#projects" data-nav class="hover:text-white transition-colors">projects</a>
+                        <a href="#skills" data-nav class="hover:text-white transition-colors">skills</a>
+                        <a href="#approach" data-nav class="hover:text-white transition-colors">approach</a>
+                        <a href="#contact" data-nav class="hover:text-white transition-colors">contact</a>
                     </div>
                     <a href="mailto:hingabayo@gmail.com"
                        class="justify-self-end font-mono text-[13px] px-4 py-2 rounded border transition-colors"
@@ -57,25 +75,25 @@
             </header>
 
             {{-- ============ MOBILE BOTTOM NAV ============ --}}
-            <nav aria-label="Sections" class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t" style="background: var(--color-bg); border-color: rgba(255,255,255,0.08);">
-                <div class="w-full px-1 h-16 grid grid-cols-5 items-stretch text-white/70">
-                    <a href="#experience" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+            <nav aria-label="Sections" class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t" style="background: var(--color-bg); border-color: rgba(255,255,255,0.08); padding-bottom: env(safe-area-inset-bottom);">
+                <div class="w-full px-1 h-16 grid grid-cols-5 items-stretch text-white/60">
+                    <a href="#experience" data-nav class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"></path></svg>
                         <span class="text-[11px] leading-none">Experience</span>
                     </a>
-                    <a href="#projects" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                    <a href="#projects" data-nav class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M3.5 7.5h5l1.8 2.2h9.2a1 1 0 0 1 1 1V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5a1 1 0 0 1 1-1Z"></path></svg>
                         <span class="text-[11px] leading-none">Projects</span>
                     </a>
-                    <a href="#skills" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                    <a href="#skills" data-nav class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4"></path><path d="M15.5 8l4 4-4 4"></path></svg>
                         <span class="text-[11px] leading-none">Skills</span>
                     </a>
-                    <a href="#approach" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                    <a href="#approach" data-nav class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
                         <span class="text-[11px] leading-none">Approach</span>
                     </a>
-                    <a href="#contact" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                    <a href="#contact" data-nav class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 5 6.1 1.5 1.5 0 0 1 6.5 3.5Z"></path></svg>
                         <span class="text-[11px] leading-none">Contact</span>
                     </a>
@@ -468,6 +486,28 @@
         </div>
 
         <script>
+
+            (function () {
+                var links = document.querySelectorAll('[data-nav]');
+                var ids = ['experience', 'projects', 'skills', 'approach', 'contact'];
+                var secs = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+                if (!secs.length) return;
+                function setActive(id) {
+                    links.forEach(function (l) {
+                        l.setAttribute('aria-current', l.getAttribute('href') === '#' + id ? 'true' : 'false');
+                    });
+                }
+                function update() {
+                    var line = window.innerHeight * 0.35, cur = null;
+                    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
+                    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1].id;
+                    setActive(cur);
+                }
+                var t = null;
+                window.addEventListener('scroll', function () { if (!t) t = setTimeout(function () { t = null; update(); }, 60); }, { passive: true });
+                window.addEventListener('resize', update);
+                update();
+            })();
             var degreeTrigger = null;
             function openDegreeModal() {
                 var modal = document.getElementById('degree-modal');
