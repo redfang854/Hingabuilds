@@ -17,6 +17,7 @@
     --color-surface-raised: #3d3d3d;
     --color-leaf: #467434;
     --color-leaf-hover: #51863c;
+    --color-leaf-text: #8fc77a;
     --color-tangerine: #f58f20;
     --color-tangerine-hover: #ff9d36;
 }
@@ -29,6 +30,18 @@
     body {
         background-color: var(--color-bg);
         font-family: var(--font-body);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-tangerine);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 }
 

@@ -5,6 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $item['title'] }} — Half Priced Books — Brian Hinga</title>
         <meta name="description" content="{{ $item['summary'] }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Brian Hinga Njoroge">
+        <meta property="og:title" content="{{ $item['title'] }} — Half Priced Books — Brian Hinga">
+        <meta property="og:description" content="{{ $item['summary'] }}">
+        <meta property="og:image" content="https://sudo-hinga.hingabayo.workers.dev/images/profile.webp">
+        <meta name="twitter:card" content="summary">
+        <meta name="theme-color" content="#1f1f1f">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=space-grotesk:500,600,700|inter:400,500,600|jetbrains-mono:400,500" rel="stylesheet" />
@@ -31,11 +38,11 @@
 
             <article class="max-w-[1100px] mx-auto px-6 pt-32 pb-24">
 
-                <a href="{{ route('projects.half-priced-books') }}" class="font-mono text-xs text-white/60 hover:text-white transition-colors">&larr; half priced books</a>
+                <a href="{{ route('projects.half-priced-books') }}" class="font-mono text-[13px] text-white/60 hover:text-white transition-colors">&larr; half priced books</a>
 
                 <div class="flex flex-wrap items-center gap-3 mt-8 mb-6">
-                    <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="{{ $item['status'] === 'shipped' ? 'background: rgba(70,116,52,0.18); color: var(--color-leaf);' : 'background: rgba(245,143,32,0.15); color: var(--color-tangerine);' }}">{{ $item['status'] }}</span>
-                    <span class="font-mono text-xs text-white/60">{{ strtolower($item['group']) }}@if ($item['system']) &middot; {{ $item['system'] }}@endif</span>
+                    <span class="font-mono text-[13px] px-2.5 py-1 rounded-full" style="{{ $item['status'] === 'shipped' ? 'background: rgba(70,116,52,0.18); color: var(--color-leaf-text);' : 'background: rgba(245,143,32,0.15); color: var(--color-tangerine);' }}">{{ $item['status'] }}</span>
+                    <span class="font-mono text-[13px] text-white/60">{{ strtolower($item['group']) }}@if ($item['system']) &middot; {{ $item['system'] }}@endif</span>
                 </div>
 
                 <h1 class="font-display font-semibold text-3xl sm:text-4xl mb-6 text-balance">{{ $item['title'] }}</h1>
@@ -43,7 +50,7 @@
 
                 <div class="flex flex-wrap gap-2 mb-14">
                     @foreach ($item['tools'] as $tag)
-                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                        <span class="font-mono text-[13px] px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
                     @endforeach
                 </div>
 
@@ -64,7 +71,7 @@
                         <div class="font-mono text-sm text-[var(--color-tangerine)] mb-3">// what I did</div>
                         <ul class="space-y-3 text-white/70 leading-relaxed">
                             @foreach ($item['work'] as $line)
-                                <li class="flex gap-3"><span style="color: var(--color-leaf);">&gt;</span><span>{!! $line !!}</span></li>
+                                <li class="flex gap-3"><span style="color: var(--color-leaf-text);">&gt;</span><span>{!! $line !!}</span></li>
                             @endforeach
                         </ul>
                     </section>
@@ -74,7 +81,7 @@
                         <p class="text-white/70 leading-relaxed">{!! $item['impact'] !!}</p>
                     </section>
 
-                    <div class="rounded-md p-4 font-mono text-xs" style="background: rgba(0,0,0,0.25);">
+                    <div class="rounded-md p-4 font-mono text-[13px]" style="background: rgba(0,0,0,0.25);">
                         @foreach ($item['diff'] as [$sign, $text])
                             <div style="color: {{ $sign === '-' ? 'var(--color-tangerine)' : ($sign === '+' ? 'var(--color-leaf)' : 'rgba(255,255,255,0.4)') }};">{{ $sign === '-' ? '−' : $sign }} {{ $text }}</div>
                         @endforeach
@@ -85,14 +92,14 @@
                     <div>
                         @if ($prev)
                             <a href="{{ route('projects.half-priced-books.show', $prev['slug']) }}" class="block glass-card rounded-xl p-5 text-white/60 hover:text-white transition-colors">
-                                <div class="text-xs text-white/55 mb-1">&larr; previous</div>{{ $prev['title'] }}
+                                <div class="text-[13px] text-white/55 mb-1">&larr; previous</div>{{ $prev['title'] }}
                             </a>
                         @endif
                     </div>
                     <div>
                         @if ($next)
                             <a href="{{ route('projects.half-priced-books.show', $next['slug']) }}" class="block glass-card rounded-xl p-5 text-white/60 hover:text-white transition-colors sm:text-right">
-                                <div class="text-xs text-white/55 mb-1">next &rarr;</div>{{ $next['title'] }}
+                                <div class="text-[13px] text-white/55 mb-1">next &rarr;</div>{{ $next['title'] }}
                             </a>
                         @endif
                     </div>
@@ -101,11 +108,11 @@
             </article>
 
             <footer class="px-6 py-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[13px] text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
-                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">github</a>
-                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white/60 transition-colors">email</a>
+                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white transition-colors">email</a>
                     </div>
                 </div>
             </footer>

@@ -5,6 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Half Priced Books — Brian Hinga</title>
         <meta name="description" content="What I built, fixed, documented and designed on the live e-commerce storefront and in-store POS for Half Priced Books, plus the tools I used to do it.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Brian Hinga Njoroge">
+        <meta property="og:title" content="Half Priced Books — Brian Hinga">
+        <meta property="og:description" content="What I built, fixed, documented and designed on the live e-commerce storefront and in-store POS for Half Priced Books, plus the tools I used to do it.">
+        <meta property="og:image" content="https://sudo-hinga.hingabayo.workers.dev/images/profile.webp">
+        <meta name="twitter:card" content="summary">
+        <meta name="theme-color" content="#1f1f1f">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=space-grotesk:500,600,700|inter:400,500,600|jetbrains-mono:400,500" rel="stylesheet" />
@@ -25,15 +32,18 @@
                     <a href="{{ url('/') }}" class="font-mono text-sm text-white/90 tracking-tight">
                         <img src="{{ asset('images/bh-logo.svg') }}" alt="Brian Hinga" width="40" height="48" class="h-12 w-auto">
                     </a>
-                    <a href="{{ url('/#projects') }}" class="font-mono text-[13px] text-white/60 hover:text-white transition-colors">&larr; all projects</a>
+                    <div class="flex items-center gap-6 font-mono text-[13px]">
+                        <a href="{{ url('/#projects') }}" class="font-mono text-[13px] text-white/60 hover:text-white transition-colors">&larr; all projects</a>
+                        <a href="{{ url('/#contact') }}" class="text-white/70 hover:text-white transition-colors">contact</a>
+                    </div>
                 </nav>
             </header>
 
             <article class="max-w-[1600px] mx-auto px-6 pt-24 sm:pt-32 pb-12 sm:pb-24">
 
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6">
-                    <span class="font-mono text-xs px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">live in production</span>
-                    <span class="font-mono text-xs text-white/60">May 2025 &mdash; present &middot; Terra Softworks Limited</span>
+                    <span class="font-mono text-[13px] px-2.5 py-1 rounded-full whitespace-nowrap" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">live in production</span>
+                    <span class="font-mono text-[13px] text-white/60">May 2025 &mdash; present &middot; Terra Softworks Limited</span>
                 </div>
 
                 <h1 class="font-display font-semibold text-4xl sm:text-5xl mb-6 text-balance">Half Priced Books</h1>
@@ -46,7 +56,7 @@
 
                 <div class="flex flex-wrap gap-2 mb-10 sm:mb-12">
                     @foreach (['Laravel 10', 'CodeIgniter 3', 'PHP 7.2 → 8.x', 'MySQL 8', 'jQuery / DataTables', 'M-Pesa Daraja', 'PHPUnit', 'GitHub Actions', 'Laravel Queues', 'DigitalOcean'] as $tag)
-                        <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
+                        <span class="font-mono text-[13px] px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.12);">{{ $tag }}</span>
                     @endforeach
                 </div>
 
@@ -60,7 +70,7 @@
                     ] as [$n, $label, $c])
                         <div class="glass-card rounded-xl p-4 sm:p-5">
                             <div class="font-display font-semibold text-2xl sm:text-3xl mb-1" style="color: var(--color-{{ $c }});">{{ $n }}</div>
-                            <div class="text-[13px] sm:text-xs sm:font-mono leading-snug text-white/65">{{ $label }}</div>
+                            <div class="text-[13px] sm:text-[13px] sm:font-mono leading-snug text-white/65">{{ $label }}</div>
                         </div>
                     @endforeach
                 </div>
@@ -69,12 +79,12 @@
                 <section class="mb-12 sm:mb-20">
                     <div class="flex items-baseline justify-between mb-6 sm:mb-8 gap-x-4 gap-y-1 flex-wrap">
                         <h2 class="font-display font-semibold text-2xl text-white/90">The work</h2>
-                        <span class="font-mono text-xs text-white/55">{{ count($items) }} items &middot; click any to read more</span>
+                        <span class="font-mono text-[13px] text-white/55">{{ count($items) }} items &middot; click any to read more</span>
                     </div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9 sm:gap-y-12">
                         @foreach ($groups as $group)
                             <div>
-                                <div class="font-mono text-xs text-white/55 mb-4">{{ strtolower($group) }}</div>
+                                <div class="font-mono text-[13px] text-white/55 mb-4">{{ strtolower($group) }}</div>
                                 <ul class="text-sm leading-relaxed space-y-3">
                                     @foreach ($items->where('group', $group) as $item)
                                         <li>
@@ -97,7 +107,7 @@
                 {{-- Toolkit --}}
                 <section class="mb-4">
                     <h2 class="font-display font-semibold text-xl sm:text-2xl text-white/90 mb-2 sm:mb-8">Toolkit &mdash; what I used it for here</h2>
-                    <p class="sm:hidden font-mono text-xs text-white/55 mb-4">tap a tool to see what I used it for</p>
+                    <p class="sm:hidden font-mono text-[13px] text-white/55 mb-4">tap a tool to see what I used it for</p>
                     @php $toolkit = [
                             ['Laravel 10', 'Service-layer refactors (PosService), queued jobs and listeners, a second database connection to the POS, Daraja integration, feature tests over HTTP.'],
                             ['CodeIgniter 3', 'Day-to-day work in a large legacy MVC codebase: controllers, models, libraries, hooks. Traced every page in it end to end for the documentation.'],
@@ -140,11 +150,11 @@
             </article>
 
             <footer class="px-6 py-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[13px] text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
-                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white/60 transition-colors">github</a>
-                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white/60 transition-colors">email</a>
+                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+                        <a href="mailto:hingabayo@gmail.com" class="hover:text-white transition-colors">email</a>
                     </div>
                 </div>
             </footer>

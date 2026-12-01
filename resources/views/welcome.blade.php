@@ -6,6 +6,13 @@
 
         <title>Brian Hinga — Software Engineer (Laravel, React, TypeScript)</title>
         <meta name="description" content="Brian Hinga Njoroge — Junior Software Engineer in Nairobi, Kenya. I build and maintain live e-commerce and point-of-sale systems in Laravel, CodeIgniter, React and TypeScript, with a background in Information Security.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Brian Hinga Njoroge">
+        <meta property="og:title" content="Brian Hinga — Software Engineer (Laravel, React, TypeScript)">
+        <meta property="og:description" content="Brian Hinga Njoroge — Junior Software Engineer in Nairobi, Kenya. I build and maintain live e-commerce and point-of-sale systems in Laravel, CodeIgniter, React and TypeScript, with a background in Information Security.">
+        <meta property="og:image" content="https://sudo-hinga.hingabayo.workers.dev/images/profile.webp">
+        <meta name="twitter:card" content="summary">
+        <meta name="theme-color" content="#1f1f1f">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -34,7 +41,7 @@
                     <a href="#top" class="justify-self-start font-mono text-sm text-white/90 tracking-tight">
                         <img src="{{ asset('images/bh-logo.svg') }}" alt="Brian Hinga" width="40" height="48" class="h-12 w-auto">
                     </a>
-                    <div class="hidden md:flex items-center gap-[90px] font-mono text-[13px] text-white/60 justify-self-center">
+                    <div class="hidden md:flex items-center gap-8 lg:gap-12 font-mono text-[13px] text-white/60 justify-self-center">
                         <a href="#experience" class="hover:text-white transition-colors">experience</a>
                         <a href="#projects" class="hover:text-white transition-colors">projects</a>
                         <a href="#skills" class="hover:text-white transition-colors">skills</a>
@@ -50,29 +57,27 @@
             </header>
 
             {{-- ============ MOBILE BOTTOM NAV ============ --}}
-            <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t" style="background: var(--color-bg); border-color: rgba(255,255,255,0.08);">
-                <div class="w-full px-2 h-16 grid grid-cols-4 items-center text-white/60">
-                    <a href="#experience" aria-label="Experience" class="flex items-center justify-center hover:text-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" style="width:24px;height:24px;flex-shrink:0;">
-                            <circle cx="12" cy="8" r="3.5"></circle>
-                            <path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"></path>
-                        </svg>
+            <nav aria-label="Sections" class="md:hidden fixed bottom-0 inset-x-0 z-50 border-t" style="background: var(--color-bg); border-color: rgba(255,255,255,0.08);">
+                <div class="w-full px-1 h-16 grid grid-cols-5 items-stretch text-white/70">
+                    <a href="#experience" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"></path></svg>
+                        <span class="text-[11px] leading-none">Experience</span>
                     </a>
-                    <a href="#projects" aria-label="Projects" class="flex items-center justify-center hover:text-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" style="width:24px;height:24px;flex-shrink:0;">
-                            <path d="M3.5 7.5h5l1.8 2.2h9.2a1 1 0 0 1 1 1V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5a1 1 0 0 1 1-1Z"></path>
-                        </svg>
+                    <a href="#projects" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M3.5 7.5h5l1.8 2.2h9.2a1 1 0 0 1 1 1V17a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5a1 1 0 0 1 1-1Z"></path></svg>
+                        <span class="text-[11px] leading-none">Projects</span>
                     </a>
-                    <a href="#skills" aria-label="Skills" class="flex items-center justify-center hover:text-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" style="width:24px;height:24px;flex-shrink:0;">
-                            <path d="M8.5 8 4.5 12l4 4"></path>
-                            <path d="M15.5 8l4 4-4 4"></path>
-                        </svg>
+                    <a href="#skills" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4"></path><path d="M15.5 8l4 4-4 4"></path></svg>
+                        <span class="text-[11px] leading-none">Skills</span>
                     </a>
-                    <a href="#contact" aria-label="Contact" class="flex items-center justify-center hover:text-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" style="width:24px;height:24px;flex-shrink:0;">
-                            <path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 5 6.1 1.5 1.5 0 0 1 6.5 3.5Z"></path>
-                        </svg>
+                    <a href="#approach" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+                        <span class="text-[11px] leading-none">Approach</span>
+                    </a>
+                    <a href="#contact" class="flex flex-col items-center justify-center gap-1 py-2 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 5 6.1 1.5 1.5 0 0 1 6.5 3.5Z"></path></svg>
+                        <span class="text-[11px] leading-none">Contact</span>
                     </a>
                 </div>
             </nav>
@@ -85,7 +90,7 @@
                 <div class="glass-hero rounded-3xl p-8 sm:p-12 grid lg:grid-cols-5 gap-12 items-center">
 
                     <div class="lg:col-span-3">
-                        <div class="font-mono text-sm text-[var(--color-leaf)] mb-6 flex items-center gap-2">
+                        <div class="font-mono text-sm text-[var(--color-leaf-text)] mb-6 flex items-center gap-2">
                             <span class="inline-block w-2 h-2 rounded-full" style="background: var(--color-leaf); box-shadow: 0 0 8px var(--color-leaf);" aria-hidden="true"></span>
                             open to opportunities
                         </div>
@@ -98,7 +103,7 @@
                             I build and maintain the software that businesses run on.
                         </h1>
 
-                        <p class="text-lg sm:text-xl text-white/75 max-w-2xl leading-relaxed mb-6 text-balance">
+                        <p class="text-lg sm:text-xl text-white/75 max-w-3xl leading-relaxed mb-6">
                             I work on live e-commerce and point-of-sale systems for a Nairobi bookseller:
                             M-Pesa payments, stock and reporting accuracy, and the tests that keep them reliable.
                             My <button type="button" onclick="openDegreeModal()"
@@ -132,17 +137,17 @@
                             @endif
                         </div>
 
-                        <div class="mt-16 font-mono text-xs text-white/55 flex flex-wrap gap-x-8 gap-y-2">
-                            <span>nairobi, kenya</span>
-                            <span>bsc information security &amp; forensics &mdash; kca university</span>
-                            <span>junior software engineer @ terra softworks</span>
+                        <div class="mt-16 font-mono text-[13px] text-white/55 flex flex-wrap gap-x-8 gap-y-2">
+                            <span>Nairobi, Kenya</span>
+                            <span>BSc Information Security &amp; Forensics &mdash; KCA University</span>
+                            <span>Junior Software Engineer @ Terra Softworks</span>
                         </div>
                     </div>
 
                     <div class="lg:col-span-2 flex justify-center lg:justify-end">
                         <div class="relative w-full max-w-md">
                             <div class="absolute inset-0 rounded-2xl" style="background: radial-gradient(ellipse at center, rgba(245,143,32,0.15), transparent 70%); filter: blur(24px);" aria-hidden="true"></div>
-                            <img src="{{ asset('images/profile.webp') }}" alt="Portrait of Brian Hinga Njoroge"
+                            <img src="{{ asset('images/profile.webp') }}" alt="Portrait of Brian Hinga Njoroge" width="900" height="917"
                                  class="relative w-full rounded-2xl border"
                                  style="border-color: rgba(255,255,255,0.1);">
                         </div>
@@ -177,11 +182,11 @@
                             <ol class="space-y-5 text-white/75">
                                 <li>
                                     <div class="text-white">Junior Software Engineer</div>
-                                    <div class="text-white/60 text-xs">Terra Softworks Limited &middot; January 2026 &ndash; present</div>
+                                    <div class="text-white/60 text-[13px]">Terra Softworks Limited &middot; January 2026 &ndash; present</div>
                                 </li>
                                 <li>
                                     <div class="text-white">Software Engineering Intern</div>
-                                    <div class="text-white/60 text-xs">Terra Softworks Limited &middot; May 2025 &ndash; December 2025</div>
+                                    <div class="text-white/60 text-[13px]">Terra Softworks Limited &middot; May 2025 &ndash; December 2025</div>
                                 </li>
                             </ol>
                         </div>
@@ -207,7 +212,7 @@
                     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach ($contributions as $c)
                             <article class="glass-card rounded-xl p-6 flex flex-col">
-                                <div class="font-mono text-xs text-[var(--color-leaf)] mb-3">{{ $c['tag'] }}</div>
+                                <div class="font-mono text-[13px] text-[var(--color-leaf-text)] mb-3">{{ $c['tag'] }}</div>
                                 <h3 class="font-display font-semibold text-xl mb-3">{{ $c['title'] }}</h3>
                                 <p class="text-white/70 leading-relaxed text-[15px] mb-5">{{ $c['body'] }}</p>
                                 <a href="{{ route('projects.half-priced-books.show', ['slug' => $c['slug']]) }}"
@@ -237,8 +242,8 @@
                         {{-- Half Priced Books --}}
                         <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
                             <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">live in production</span>
-                                <span class="font-mono text-xs text-white/55">01 &mdash; professional work</span>
+                                <span class="font-mono text-[13px] px-2.5 py-1 rounded-full" style="background: rgba(245,143,32,0.15); color: var(--color-tangerine);">live in production</span>
+                                <span class="font-mono text-[13px] text-white/55">01 &mdash; professional work</span>
                             </div>
                             <h3 class="font-display font-semibold text-2xl mb-3">Half Priced Books</h3>
                             <p class="text-white/70 leading-relaxed mb-5">
@@ -246,14 +251,14 @@
                                 database of 80,000+ products: M-Pesa payments, query performance, data-integrity and
                                 security fixes, automated testing and CI, and a V2 architecture proposal.
                             </p>
-                            <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
+                            <div class="rounded-md p-4 mb-5 font-mono text-[13px]" style="background: rgba(0,0,0,0.2);">
                                 <div class="text-white/60 mb-2">// book-list query, timed on a copy of the 2 Nov data</div>
                                 <div style="color: var(--color-tangerine);">&minus; unused join and unbounded sub-queries</div>
-                                <div style="color: var(--color-leaf);">+ count query 1,400 ms &rarr; 233 ms, identical results</div>
+                                <div style="color: var(--color-leaf-text);">+ count query 1,400 ms &rarr; 233 ms, identical results</div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 @foreach (['Laravel 10', 'CodeIgniter 3', 'MySQL', 'M-Pesa Daraja', 'PHPUnit', 'GitHub Actions'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
+                                    <span class="font-mono text-[13px] px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-auto">
@@ -266,8 +271,8 @@
                         {{-- NeuroVault --}}
                         <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
                             <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">in progress</span>
-                                <span class="font-mono text-xs text-white/55">02 &mdash; independent project</span>
+                                <span class="font-mono text-[13px] px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">in progress</span>
+                                <span class="font-mono text-[13px] text-white/55">02 &mdash; independent project</span>
                             </div>
                             <h3 class="font-display font-semibold text-2xl mb-3">NeuroVault</h3>
                             <p class="text-white/70 leading-relaxed mb-5">
@@ -275,15 +280,15 @@
                                 a Laravel 13 REST API with a React 18 and TypeScript frontend. 71 models, about 230
                                 routes, role-based access with Sanctum and Spatie Permissions, and 450 automated tests.
                             </p>
-                            <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
+                            <div class="rounded-md p-4 mb-5 font-mono text-[13px]" style="background: rgba(0,0,0,0.2);">
                                 <div class="text-white/60 mb-2">// search and reporting, 80k-product catalogue</div>
-                                <div style="color: var(--color-leaf);">+ FULLTEXT search on product name and author</div>
-                                <div style="color: var(--color-leaf);">+ 60&ndash;300 s caching on reporting endpoints</div>
+                                <div style="color: var(--color-leaf-text);">+ FULLTEXT search on product name and author</div>
+                                <div style="color: var(--color-leaf-text);">+ 60&ndash;300 s caching on reporting endpoints</div>
                                 <div class="text-white/60 mt-2">benchmark timings: pending</div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 @foreach (['Laravel 13', 'React 18', 'TypeScript', 'Sanctum', 'MySQL'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
+                                    <span class="font-mono text-[13px] px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-auto">
@@ -296,8 +301,8 @@
                         {{-- APEX --}}
                         <article class="glass-card rounded-xl p-7 flex flex-col relative overflow-hidden">
                             <div class="flex items-center justify-between mb-4">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">live</span>
-                                <span class="font-mono text-xs text-white/55">03 &mdash; independent project</span>
+                                <span class="font-mono text-[13px] px-2.5 py-1 rounded-full" style="background: rgba(70,116,52,0.18); color: #8fc77a;">live</span>
+                                <span class="font-mono text-[13px] text-white/55">03 &mdash; independent project</span>
                             </div>
                             <h3 class="font-display font-semibold text-2xl mb-3">APEX</h3>
                             <p class="text-white/70 leading-relaxed mb-5">
@@ -305,13 +310,13 @@
                                 serverless proxies, a historical F1 layer of 26,000+ results on Neon Postgres, 266 passing tests,
                                 and CI that fails the build if a secret ends up in the bundle.
                             </p>
-                            <div class="rounded-md p-4 mb-5 font-mono text-xs" style="background: rgba(0,0,0,0.2);">
+                            <div class="rounded-md p-4 mb-5 font-mono text-[13px]" style="background: rgba(0,0,0,0.2);">
                                 <div class="text-white/60 mb-2">// honest data</div>
-                                <div style="color: var(--color-leaf);">+ football and F1 live; WRC, boxing and rugby labelled as snapshots</div>
+                                <div style="color: var(--color-leaf-text);">+ football and F1 live; WRC, boxing and rugby labelled as snapshots</div>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-6">
                                 @foreach (['React 19', 'Vite', 'Vercel Functions', 'Neon Postgres', 'Vitest'] as $tag)
-                                    <span class="font-mono text-xs px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
+                                    <span class="font-mono text-[13px] px-2.5 py-1 rounded border text-white/65" style="border-color: rgba(255,255,255,0.15);">{{ $tag }}</span>
                                 @endforeach
                             </div>
                             <div class="mt-auto">
@@ -345,7 +350,7 @@
                         @endphp
 
                         @foreach ($skillGroups as [$group, $items, $evidence])
-                            <div class="glass-card rounded-xl p-6">
+                            <div class="border-l-2 pl-5 py-1" style="border-color: rgba(245,143,32,0.45);">
                                 <h3 class="font-display font-semibold text-lg mb-3">{{ $group }}</h3>
                                 <div class="flex flex-wrap gap-2 mb-4">
                                     @foreach ($items as $item)
@@ -356,7 +361,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <p class="font-mono text-xs text-white/55 mt-6">Also: Git, Linux (Ubuntu), Python scripting, DBeaver.</p>
+                    <p class="font-mono text-[13px] text-white/55 mt-6">Also: Git, Linux (Ubuntu), Python scripting, DBeaver.</p>
                 </div>
             </section>
 
@@ -373,7 +378,7 @@
                             ['Measure before claiming', 'I removed an estimated "billion row comparisons" figure from my own write-up because I had never measured it. Performance claims on this site are timings from a real copy of the data, and NeuroVault\'s are marked pending until I have them.'],
                             ['Do not break what is live', 'The API gate ships log-only first, Admin permissions default to what Admin can already do so nobody is locked out, and the till\'s M-Pesa push stays off the live path until it is finished.'],
                         ] as [$title, $body])
-                            <div class="glass-card rounded-xl p-6">
+                            <div class="border-l-2 pl-5 py-1" style="border-color: rgba(245,143,32,0.45);">
                                 <h3 class="font-display font-semibold text-xl mb-3">{{ $title }}</h3>
                                 <p class="text-white/70 leading-relaxed">{{ $body }}</p>
                             </div>
@@ -401,15 +406,20 @@
                            onmouseout="this.style.background='var(--color-tangerine)'">
                             hingabayo@gmail.com
                         </a>
+                        <button type="button" id="copy-email" data-email="hingabayo@gmail.com"
+                                class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors cursor-pointer"
+                                style="border-color: rgba(255,255,255,0.25);">
+                            copy email
+                        </button>
                         <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener"
                            class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
                            style="border-color: rgba(255,255,255,0.25);">
-                            linkedin
+                            LinkedIn
                         </a>
                         <a href="https://github.com/redfang854" target="_blank" rel="noopener"
                            class="font-mono text-base px-8 py-4 rounded inline-block font-medium text-white/85 hover:text-white border transition-colors"
                            style="border-color: rgba(255,255,255,0.25);">
-                            github
+                            GitHub
                         </a>
                         @if (file_exists(public_path('Brian-Hinga-CV.pdf')))
                             <a href="{{ asset('Brian-Hinga-CV.pdf') }}" download
@@ -424,19 +434,20 @@
                             +254 797 250 532
                         </a>
                     </div>
+                    <p id="copy-status" class="font-mono text-[13px] text-white/70 mt-4 min-h-[1.25rem]" role="status" aria-live="polite"></p>
                 </div>
             </section>
 
             </main>
 
             <footer class="px-6 py-8 pb-24 md:pb-8 border-t" style="border-color: rgba(255,255,255,0.06);">
-                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-white/55">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[13px] text-white/55">
                     <span>&copy; {{ date('Y') }} Brian Hinga Njoroge</span>
                     <div class="flex items-center gap-6">
-                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white transition-colors">github</a>
-                        <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener" class="hover:text-white transition-colors">linkedin</a>
+                        <a href="https://github.com/redfang854" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+                        <a href="https://www.linkedin.com/in/brian-hinga-9608ab364/" target="_blank" rel="noopener" class="hover:text-white transition-colors">LinkedIn</a>
                         <a href="mailto:hingabayo@gmail.com" class="hover:text-white transition-colors">email</a>
-                        <span>nairobi, kenya</span>
+                        <span>Nairobi, Kenya</span>
                     </div>
                 </div>
             </footer>
@@ -445,10 +456,10 @@
 
         {{-- ============ DEGREE CERTIFICATE MODAL ============ --}}
         <div id="degree-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8" style="background: rgba(15,15,15,0.75); backdrop-filter: blur(4px);" onclick="if(event.target === this) closeDegreeModal()">
-            <div class="glass-card rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col" style="background: rgba(44,44,44,0.92);">
+            <div role="dialog" aria-modal="true" aria-labelledby="degree-modal-title" class="glass-card rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col" style="background: rgba(44,44,44,0.92);">
                 <div class="flex items-center justify-between px-6 py-4 border-b" style="border-color: rgba(255,255,255,0.08);">
-                    <span class="font-mono text-sm text-white/70">bsc information security &amp; forensics — kca university</span>
-                    <button type="button" onclick="closeDegreeModal()" aria-label="Close" class="text-white/50 hover:text-white transition-colors font-mono text-xl leading-none">&times;</button>
+                    <h2 id="degree-modal-title" class="font-mono text-sm text-white/80 font-normal">BSc Information Security &amp; Forensics &mdash; KCA University</h2>
+                    <button type="button" id="degree-close" onclick="closeDegreeModal()" aria-label="Close certificate" class="text-white/70 hover:text-white transition-colors font-mono text-xl leading-none px-2 py-1">&times;</button>
                 </div>
                 <div class="overflow-auto p-4 sm:p-6">
                     <img src="{{ asset('images/degree-certificate.webp') }}" alt="Brian Hinga Njoroge — Bachelor of Science in Information Security and Forensics degree certificate, KCA University" class="w-full h-auto rounded-lg">
@@ -457,21 +468,43 @@
         </div>
 
         <script>
+            var degreeTrigger = null;
             function openDegreeModal() {
-                const modal = document.getElementById('degree-modal');
+                var modal = document.getElementById('degree-modal');
+                degreeTrigger = document.activeElement;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
+                document.getElementById('degree-close').focus();
             }
             function closeDegreeModal() {
-                const modal = document.getElementById('degree-modal');
+                var modal = document.getElementById('degree-modal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 document.body.style.overflow = '';
+                if (degreeTrigger && degreeTrigger.focus) degreeTrigger.focus();
             }
             document.addEventListener('keydown', function (e) {
+                var modal = document.getElementById('degree-modal');
+                if (modal.classList.contains('hidden')) return;
                 if (e.key === 'Escape') closeDegreeModal();
+                if (e.key === 'Tab') { e.preventDefault(); document.getElementById('degree-close').focus(); }
             });
+
+            (function () {
+                var btn = document.getElementById('copy-email');
+                var status = document.getElementById('copy-status');
+                if (!btn) return;
+                btn.addEventListener('click', function () {
+                    var email = btn.getAttribute('data-email');
+                    function done(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ''; }, 3000); }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(email).then(function () { done('Copied ' + email); }, function () { done('Could not copy. My email is ' + email); });
+                    } else {
+                        done('My email is ' + email);
+                    }
+                });
+            })();
         </script>
     </body>
 </html>
